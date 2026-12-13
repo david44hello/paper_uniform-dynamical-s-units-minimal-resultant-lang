@@ -1,0 +1,1156 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,microtype,needspace}
+\usepackage[noadjust]{cite}
+\usepackage[margin=1in]{geometry}
+\emergencystretch=1em
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,arrows.meta,shapes.geometric}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\definecolor{failsK}{RGB}{214,76,66}
+\definecolor{unknownK}{RGB}{224,226,230}
+\definecolor{holdsK}{RGB}{34,139,74}
+\definecolor{priorK}{RGB}{152,202,166}
+
+\hypersetup{
+  pdftitle={The Uniform Dynamical S-Unit Conjecture Holds with Linear Bounds; Dynamical Lang Captures Minimal Resultants},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheoremstyle{breakstyle}
+  {6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}
+  {\itshape}{}
+  {\bfseries}{.}
+  {\newline}{}
+\theoremstyle{breakstyle}
+\newtheorem{question}[theorem]{Open Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\title[Linear Dynamical $S$-Units and Minimal-Resultant Dynamical Lang]{The Uniform Dynamical $S$-Unit Conjecture Holds with Linear Bounds; Dynamical Lang Captures Minimal Resultants}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37P15, 37P30; Secondary 11G50, 37P05, 11G05}
+\keywords{dynamical $S$-unit conjecture, multiplicative coset hits, relative $S$-integrality, primitive prime divisors, dynamical Lang conjecture, minimal resultant, Morton--Silverman conjecture, Latt\`es maps, Vojta inequality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.25\baselineskip}
+
+\begin{abstract}
+Using the effective truncated Vojta inequality of OpenAI (December 2026), we prove linear-in-rank orbit arithmetic bounds and minimal-resultant Dynamical Lang bounds for all degree-$d$ rational maps $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$ over $[K : \mathbb{Q}] \le D$. For any degree-$t$ $R \in K(z)$ with a nonexceptional zero or pole, $x \in \mathbb{P}^1(K)$, and coset $\alpha\Gamma$ of a rank-$r$ subgroup $\Gamma \subset \overline{\mathbb{Q}}^\times$, at most $C_{\mathrm{eff}}(d, t, D)(1 + r)$ distinct orbit points satisfy $R(y) \in \alpha\Gamma$, resolving Krieger et al.'s uniform dynamical $S$-unit conjecture linearly in $|S|$ at fixed $D$ (optimal in $r$ for general $\Gamma$). Using solely $1$-dimensional Vojta gives linear-in-$|S|$ relative $S$-integrality up to an initial log term; our height bounds remove this term for minimal models and give uniform primitive prime divisors for minimal models and bounded-height nonexceptional (including periodic) targets. Global interpolation and Baker's digit determinant further capture minimal resultants across twists, a $D$-independent small-points threshold, minimal-discriminant Lang--Silverman bounds via Latt\`es maps, and rational skew-product uniformity.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $K$ be a number field of degree $[K : \mathbb{Q}] \le D$, and let $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$ be a morphism of degree $d \ge 2$ (a rational map of degree $d$ over $K$). Four central open problems in arithmetic dynamics---highlighted in~\cite[Conjectures~4.2 and~16.3, \S 20]{BIJMST19} and~\cite[\S 4.11]{Sil07}---govern the arithmetic of preperiodic points and wandering orbits $\mathcal{O}_f(x) := \{f^{\circ n}(x) : n \ge 0\}$:
+\begin{enumerate}
+\item \emph{Uniform dynamical $S$-units and multiplicative coset hits}~\cite[Conjecture~1.2]{KLS15}: how many iterates $y = f^{\circ n}(x)$ can land in $\mathcal{O}_{K, S}^\times$, or more generally satisfy $R(y) \in \alpha \Gamma$ for a degree-$t$ rational observation $R \in K(z)$ and a rank-$r$ multiplicative subgroup $\Gamma \subset \overline{\mathbb{Q}}^\times$, uniformly across all rational maps without bad-reduction restrictions (contrasting with the bad-place-dependent polynomial bound~\cite[Theorem~1.3]{Yap26})?
+\item \emph{Relative $S$-integrality and uniform primitive prime divisors}~\cite{GNT13, Yap26}: how many wandering iterates can be $S$-integral relative to a nonexceptional point $\beta \in \mathbb{P}^1(K)$, and beyond what uniform threshold $N_{\mathrm{eff}}$ must every iterate admit a good-reduction primitive prime divisor relative to $\beta$---including when $\beta$ is periodic?
+\item \emph{Morton--Silverman Uniform Boundedness}~\cite{MS94} (see also~\cite{Poo98}): bounding $\#\operatorname{PrePer}(f, \mathbb{P}^1(K)) \le B(d, D)$ uniformly across all degree-$d$ rational maps and all number fields $[K : \mathbb{Q}] \le D$.
+\item \emph{Silverman's Dynamical Lang Conjecture}~\cite[Conjecture~4.98]{Sil07}: lower-bounding the Call--Silverman canonical height $\widehat{h}_f(P)$~\cite{CS93} of every wandering $P \in \mathbb{P}^1(K)$ proportionally to $\max(1, h_{\mathcal{M}_d}(\langle f \rangle), \log \mathrm{N}_{K/\mathbb{Q}}\mathfrak{R}_{f/K})$, capturing \emph{both} the moduli height on $\mathcal{M}_d$~\cite{Sil98} and the minimal resultant ideal $\mathfrak{R}_{f/K}$~\cite{Rum15} across all $K$-twists.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth,
+  height=5.25cm,
+  xmode=log, ymode=log,
+  xlabel={Number of places $|S|$ (or multiplicative rank $r = |S| - 1$)},
+  ylabel={Growth factor (normalized)},
+  xmin=1, xmax=10000,
+  ymin=1, ymax=1e11,
+  xtick={1, 10, 100, 1000, 10000},
+  ytick={1e0, 1e2, 1e4, 1e6, 1e8, 1e10},
+  grid=both,
+  grid style={black!10},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize\bfseries},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\scriptsize, fill=white, draw=black!35, cells={anchor=west}, column sep=6pt},
+]
+  \addplot[domain=1:35, samples=40, red!72!black, densely dashed, line width=1.4pt] {exp(0.75*x)};
+  \addlegendentry{Illustrative exponential growth}
+  \addplot[domain=1:10000, samples=60, orange!80!black, dashdotted, line width=1.4pt] {x*(ln(x)+1)^6};
+  \addlegendentry{Yap \cite[Thm.~1.2]{Yap26} (uncond.): $|S|(\log|S|{+}1)^6$}
+  \addplot[domain=1:10000, samples=60, violet!75!black, dotted, line width=1.5pt] {x*(ln(x)+1)^5};
+  \addlegendentry{Yap \cite[Thm.~1.1]{Yap26} (uncond.): $|S|(\log|S|{+}1)^5$}
+  \addplot[domain=1:10000, samples=60, holdsK, line width=2.0pt] {x};
+  \addlegendentry{\textbf{This paper (via~\cite{OAI26}, fixed $D$): linear $O(|S|)$}}
+  \node[font=\scriptsize\bfseries, text=holdsK, anchor=south east, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.6pt, rounded corners=1.5pt]
+    at (axis cs:8800, 4.5) {Sharp $\Omega(r)$ for general $\Gamma$ (Rem.~\ref{rem:coset-sharp})};
+  \draw[<->, teal!45!black, line width=1.0pt] (axis cs:2000, 4200) -- (axis cs:2000, 6.2e8);
+  \node[font=\scriptsize\bfseries, text=teal!40!black, anchor=east, align=right, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.6pt, rounded corners=1.5pt]
+    at (axis cs:1500, 2.5e5) {Removes $(\log|S|{+}1)^5$--\\[-1pt]$(\log|S|{+}1)^6$ polylog loss};
+\end{axis}
+\end{tikzpicture}
+\caption{Quantitative comparison of asymptotic dependence on $|S|$ (and rank $r = |S| - 1$) at fixed $D$ for orbit $S$-unit/coset hits and relative $S$-integrality (normalized to leading constant $1$ to display asymptotic $|S|$-order only; dashed curve $\exp(0.75|S|)$ shows illustrative exponential growth). Theorem~\ref{thm:cosets} achieves linear order $O(1+r)$ (sharp for general rank-$r$ subgroups $\Gamma$, Remark~\ref{rem:coset-sharp}), and Theorem~\ref{thm:s-int}(1) replaces the polylogarithmic losses $(\log|S|+1)^5$--$(\log|S|+1)^6$ of~\cite{Yap26} (whose~\cite[Theorem~1.2]{Yap26} constant is independent of $D$) with linear $O_{d, D}(|S|)$ using solely $1$-dimensional Vojta up to an initial logarithmic term (removed for normalized models via Theorem~\ref{thm:dl}(1)).}
+\label{fig:orbit-growth}
+\end{figure}
+
+Unconditionally, uniform preperiodic bounds remain open even for quadratic polynomials $z^2 + c$ over $\mathbb{Q}$, though major recent advances treat unicritical polynomials $z^d + c$ ($d \ge 4$, and $d = 3$ when $\mathbb{Q}(\sqrt{-3}) \not\subset K$) over fixed $K$~\cite{Zha26}, periodic points of polynomials under good-reduction hypotheses~\cite{RZ26}, and iterated preimages and one-parameter families via dynatomic gonality~\cite{JX26} (see also~\cite{Hut26}). For elliptic curves, Hindry and Silverman~\cite{HS88} proved Lang's lower bound with the minimal discriminant for curves of bounded Szpiro ratio (so it follows from Szpiro's conjecture). Assuming the $abc$/$abcd$-conjectures~\cite{Voj98}, Looper proved uniform boundedness and Dynamical Lang for unicritical and general polynomials over a \emph{fixed} number field $K$~\cite{Loo21, Loo25} via local Berkovich potential-theoretic equidistribution~\cite{FR06} and a compactness argument on spaces of probability measures~\cite[Proposition~3.5]{Loo25}, which is restricted to polynomials and ineffective. For orbit arithmetic, Krieger et al.~\cite[Theorem~1.10 and Remark~1.11]{KLS15} already reduced qualitative~\cite[Conjecture~1.2]{KLS15} to the Bombieri--Lang conjecture; unconditionally, Yap proved bad-place-dependent small-point bounds~\cite{Yap25}, relative $S$-integrality bounds $c_1(K, f)|S|(\log|S|+1)^5$ and $c_2(d)(|S|(\log|S|+1)^6 + \log_d(\cdot))$ (with $c_2$ depending only on $d$)~\cite[Theorems~1.1--1.2]{Yap26}, and a uniform $S$-unit bound for polynomials with $s$ places of bad reduction~\cite[Theorem~1.3]{Yap26}. For primitive prime divisors, Ingram--Silverman~\cite{IS09} studied primitive divisors in arithmetic dynamics, Gratton--Nguyen--Tucker~\cite[Theorem~1.1]{GNT13} proved non-uniform eventual primitive prime divisors (including for periodic targets via nonperiodic preimages) under $abc$, and Looper~\cite{Loo20} obtained uniform Zsigmondy bounds for unicritical polynomials under $abc$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Comparison of prior and contemporaneous results with the main theorems of this paper across orbit arithmetic, Dynamical Lang, and uniform boundedness (PPD denotes primitive prime divisors).}
+\label{tab:comparison}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{5.35cm}@{}}
+\toprule
+Work & Class of maps & Field scope & Result / bound \\
+\midrule
+Morton--Silverman~\cite{MS94}; Merel~\cite{Mer96} & Conjecture on $\mathbb{P}^N$; elliptic torsion & $[K:\mathbb{Q}] \le D$ & Conjecture formulated; elliptic/Latt\`es torsion proved unconditionally~\cite{Mer96} \\
+\addlinespace[1.5pt]
+Looper~\cite{Loo21, Loo25}; Zhang~\cite{Zha26} & Unicritical / all polynomials & Fixed $K$ & $\#\operatorname{PrePer} \le B(d, K)$ \& Dynamical Lang (uncond.\ $z^d{+}c$, $d \ge 4$~\cite{Zha26}; ineff.\ $abcd$~\cite{Loo25}) \\
+\addlinespace[1.5pt]
+Krieger et al.~\cite{KLS15}; Yap~\cite{Yap25, Yap26}; \cite{IS09, GNT13, Loo20} & Rational maps / poly.\ (orbits) & $[K:\mathbb{Q}] \le 2s$~\cite{KLS15}; fixed/bad-place~\cite{Yap26, GNT13} & $S$-unit conj.\ \& BL reduction~\cite{KLS15}; uncond.\ $S$-int.\ $O(|S|(\log|S|{+}1)^{5\text{--}6})$~\cite{Yap26}; non-unif.\ PPD~\cite{GNT13} / unicrit.\ unif.\ PPD~\cite{Loo20} \\
+\addlinespace[1.5pt]
+Working preprint~\cite{Ter26}; Wu--Peng~\cite{PW26} & All rational maps on $\mathbb{P}^1$ (trunc.\ Vojta~\cite{Ter26}; via~\cite{OAI26}~\cite{PW26}) & All $[K:\mathbb{Q}] \le D$ & Moduli-height $H_{\mathrm{mod}}$ Morton--Silverman \& Dynamical Lang (qual.~\cite{Ter26}, eff.\ local sep.~\cite{PW26}; twist-blind, no orbits) \\
+\addlinespace[2pt]
+\textbf{Thms.~\ref{thm:cosets}--\ref{thm:s-int}} (this paper, via~\cite{OAI26}) & All rational maps; $R$ with nonexcept.\ zero/pole & All $[K:\mathbb{Q}] \le D$ & Linear $O_{d,t,D}(1{+}r)$ cosets/$S$-units (fixed $D$, opt.\ for $\Gamma$); 1D-only $O(|S|){+}\log$ $S$-int.; min.-model unif.\ nonexcept.\ PPD \\
+\addlinespace[1.5pt]
+\textbf{Thms.~\ref{thm:ms}--\ref{thm:higher}} (this paper, via~\cite{OAI26}) & All rational maps, Latt\`es, skew/tri. & All $[K:\mathbb{Q}] \le D$ & Twist-sensitive $M(f,K) \gg_{d,D} \log\mathrm{N}\mathfrak{R}_{f/K}$; $D$-indep.\ $c_d$; Latt\`es $\mathfrak{D}_{E/K}$; global interp.\ proof; rational skew \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Relation to contemporaneous preprints.} Two contemporaneous December~2026 preprints established moduli-height uniform boundedness on $\mathbb{P}^1$ for all degree-$d$ rational maps over $[K : \mathbb{Q}] \le D$ under truncated Vojta hypotheses: the working preprint~\cite{Ter26} (December~8, 2026, predating~\cite{OAI26} and assuming bounded-degree truncated Vojta with reference to Alp\"oge's statements-only archive) gave a qualitative proof (with a $D$-dependent small-points threshold) using a small-point frame, $(2d+1)$-point cross-multiplication interpolation, greedy field generators, and an $O_{d, D}(H)$ discriminant bound, together with an appendix covering symmetric powers, twisted products (including equal-degree split maps), and qualitative projective triangular polynomial maps; and Wu--Peng~\cite{PW26} (December~13, 2026, \texttt{doi:10.5281/zenodo.25144799}, updating version~1.0.0 \texttt{doi:10.5281/zenodo.25143597} posted earlier the same day) built on~\cite[Theorem~A]{OAI26} to prove effective Morton--Silverman and effective \emph{moduli-height} Dynamical Lang ($\widehat{h}_f(P) > \eta_{\mathrm{dyn}}(d, D)\max(1, h_{\mathcal{M}_d}(\langle f \rangle))$) via a quantitative local dynamical Green-function separation argument (also with a $D$-dependent small-points threshold). However, neither~\cite{Ter26} nor~\cite{PW26} addresses orbit $S$-unit/multiplicative coset hits, relative $S$-integrality, primitive prime divisors, or non-degenerate rational skew products; moreover, the moduli height $H_{\mathrm{mod}} = \max(1, h_{\mathcal{M}_d}(\langle f \rangle))$ used in both~\cite{Ter26} and~\cite{PW26} is invariant under $\overline{K}$-conjugation and therefore blind to $K$-twists (indeed,~\cite{Ter26} explicitly notes that it does not claim a bound involving a larger, twist-sensitive arithmetic resultant), so it does not control the minimal resultant ideal $\mathfrak{R}_{f/K}$ in~\cite[Conjecture~4.98]{Sil07} or the minimal discriminant $\mathfrak{D}_{E/K}$ of elliptic twists.
+
+In this paper, building solely on~\cite[Theorem~A and Corollary~1.1]{OAI26} (recalled in Section~\ref{sec:premise}), we establish three advances beyond~\cite{KLS15, GNT13, Loo20, Loo25, Yap26, Ter26, PW26} (Figure~\ref{fig:orbit-growth} and Table~\ref{tab:comparison}): (i)~effective uniform linear-in-rank $O_{d,t,D}(1 + r)$ multiplicative coset and distinct-point $S$-unit bounds along rational-map orbits, for every observation $R$ with a nonexceptional zero or pole, via probabilistic row sparsification (Theorem~\ref{thm:cosets}, resolving~\cite[Conjecture~1.2]{KLS15} without bad-reduction restrictions, linear in $|S|$ at fixed $D$, and with optimal $\Theta(1+r)$ rank order for general $\Gamma$); (ii)~using~\cite[Corollary~1.1]{OAI26} alone, linear-in-$|S|$ relative $S$-integrality up to an initial logarithmic term (with a $(d, D)$-dependent constant, removing the polylogarithmic factors of~\cite{Yap26}; removing the initial term further uses a normalized model and Theorem~\ref{thm:dl}(1)), together with effective uniform primitive prime divisors for minimal (normalized) models and controlled or periodic nonexceptional targets (Theorem~\ref{thm:s-int}, making uniform the non-uniform $abc$ results of~\cite{GNT13}); and (iii)~a short global proof (zero local Green-function separation or Berkovich potential theory) pairing the $(2d+1)$-point interpolation and greedy-generator ideas of~\cite{Ter26} with an inverted global cross-ratio average and Baker's digit determinant to upper-bound the twist-sensitive minimal $K$-model scale $M(f, K)$ directly, delivering minimal-resultant Dynamical Lang across all $K$-twists, a $D$-independent small-points threshold $c_d M(f, K)$, full minimal-discriminant Lang--Silverman bounds across all elliptic twists uniform over $[K : \mathbb{Q}] \le D$ via Latt\`es maps (Corollary~\ref{cor:lattes}; as with any uniform preperiodic bound at $d = 4$, the Latt\`es $x$-coordinate also recovers a uniform torsion bound in the spirit of Merel's unconditional theorem~\cite{Mer96}), bounded-degree union bounds, and non-degenerate rational skew-product uniformity (Theorems~\ref{thm:ms}--\ref{thm:higher}). Throughout, ``effective'' means effectively computable by a terminating algorithm from the displayed discrete parameters.
+
+\subsection{Main theorems}
+
+To state our twist-sensitive height scale cleanly, for any degree-$d$ rational map $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$ with coprime homogeneous lift $F = (F_0, F_1)$, define its projective coefficient height $h_{\mathrm{coeff}}(f) := h(F_0, F_1)$ and its \emph{minimal $K$-model scale}
+\[
+M(f, K) \;:=\; 1 + \min_{\gamma \in \mathrm{PGL}_2(K)} h_{\mathrm{coeff}}\bigl(\gamma \circ f \circ \gamma^{-1}\bigr),
+\]
+attained by Northcott's theorem. By Proposition~\ref{prop:moduli} and Lemma~\ref{lem:bad-primes}, $M(f, K)$ simultaneously dominates $\max(1, h_{\mathcal{M}_d}(\langle f \rangle))$ and the normalized minimal resultant ideal $[K : \mathbb{Q}]^{-1}\log\mathrm{N}_{K/\mathbb{Q}}\mathfrak{R}_{f/K}$, detecting nontrivial $K$-twists within a fixed geometric conjugacy class.
+
+All five main theorems below build on Theorem~\ref{thm:vojta} (\cite[Theorem~A and Corollary~1.1]{OAI26}); notably, Theorem~\ref{thm:s-int}(1) (with its initial logarithmic term) uses solely the $1$-dimensional specialization Theorem~\ref{thm:vojta}(3).
+
+\begin{theorem}[Linear-in-rank multiplicative coset and $S$-unit hits along rational-map orbits]\label{thm:cosets}
+For every $d \ge 2$, $t \ge 1$, and $D \ge 1$, there exists an effectively computable constant $C_{\mathrm{eff}}(d, t, D)$ such that for every number field $K$ with $[K : \mathbb{Q}] \le D$, every degree-$d$ rational map $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$, every $x \in \mathbb{P}^1(K)$, every nonconstant $R \in K(z)$ of degree $t$ with at least one zero or pole in $\mathbb{P}^1(\overline{K})$ nonexceptional for $f$, every multiplicative subgroup $\Gamma \subset \overline{\mathbb{Q}}^\times$ of finite rank $r := \dim_{\mathbb{Q}}(\Gamma \otimes_{\mathbb{Z}} \mathbb{Q}) \ge 0$ \textup{(}allowing arbitrary torsion\textup{)}, and every $\alpha \in \overline{\mathbb{Q}}^\times$,
+\[
+\#\bigl\{y \in \mathcal{O}_f(x) : R(y) \in \alpha \Gamma\bigr\} \;\le\; C_{\mathrm{eff}}(d, t, D)\,(1 + r).
+\]
+In particular, at fixed $D$ and for any finite place set $S \supseteq M_K^\infty$ of size $s := |S|$, $\#\{y \in \mathcal{O}_f(x) : R(y) \in \mathcal{O}_{K, S}^\times\} \le C_{\mathrm{eff}}(d, t, D)\, s$ without bad-reduction restrictions (linear in $s$ at fixed $D$). Since $S \supseteq M_K^\infty$ forces $[K : \mathbb{Q}] \le 2s$~\cite[Remark~1.4]{KLS15}, taking $R(z) = z$, $\alpha = 1$, and $D = 2s$ yields a uniform bound $C(s, d) := C_{\mathrm{eff}}(d, 1, 2s)\, s$ for every $f \neq \beta z^{\pm d}$ \textup{(}the exact family excluded in~\cite[Conjecture~1.2]{KLS15}\textup{)}, resolving~\cite[Conjecture~1.2]{KLS15} for all non-excluded rational maps \textup{(}where~\cite[Theorem~1.10 and Remark~1.11]{KLS15} previously reduced the qualitative statement to Bombieri--Lang\textup{)}.
+\end{theorem}
+
+\begin{theorem}[1D-only linear-in-$|S|$ relative $S$-integrality and effective uniform primitive prime divisors]\label{thm:s-int}
+Let $[K : \mathbb{Q}] \le D$, let $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$ have degree $d \ge 2$, let $x \in \mathbb{P}^1(K)$ be wandering, and let $\beta \in \mathbb{P}^1(K)$ be nonexceptional for $f$. Write $\log_d^+(t) := \log_d\max(1, t)$, and recall that $y \in \mathbb{P}^1(K)$ is \emph{$S$-integral relative to $\beta$} if $y \not\equiv \beta \pmod{v}$ for every finite place $v \in M_K^0 \setminus S$.
+\begin{enumerate}
+\item \textup{(Linear-in-$|S|$ relative $S$-integrality, using solely Theorem~\ref{thm:vojta}(3))} For every finite set $S \supseteq M_K^\infty$ of places of $K$,
+\[
+\#\bigl\{n \ge 0 : f^{\circ n}(x) \text{ is } S\text{-integral relative to } \beta\bigr\} \;\le\; \log_d^+\!\left(\frac{1 + h_{\mathrm{coeff}}(f)}{\widehat{h}_f(x)}\right) + C_{\mathrm{eff}}^{\mathrm{int}}(d, D)\,|S|.
+\]
+Whenever $h_{\mathrm{coeff}}(f) \le C_0 M(f, K)$ \textup{(}for example, any minimizing $K$-model or monic centered polynomial by Proposition~\ref{prop:monic}\textup{)}, Theorem~\ref{thm:dl}(1) eliminates the logarithmic term, yielding a purely uniform bound $C'_{\mathrm{eff}}(d, D, C_0)\,|S|$.
+\item \textup{(Effective uniform primitive prime divisors for minimal models, including periodic targets)} Assume $h_{\mathrm{coeff}}(f) \le C_0 M(f, K)$ and $h(\beta) \le A_0 \widehat{h}_f(x)$ \textup{(}automatic with $A_0 = A_0(d, D, C_0)$ when $\beta$ is preperiodic, critical, a critical value, or $x$ itself\textup{)}. Then there exists an effectively computable $N_{\mathrm{eff}}(d, D, C_0, A_0)$ such that for every coprime homogeneous lift $F$ of $f$ with a nonzero coefficient normalized to $1$ and every $n \ge N_{\mathrm{eff}}$ with $f^{\circ n}(x) \neq \beta$, there exists a finite place $v \in M_K^0$ of good reduction for $F$ satisfying $f^{\circ n}(x) \equiv \beta \pmod{v}$ and $f^{\circ j}(x) \not\equiv \beta \pmod{v}$ for all $0 \le j < n$ with $f^{\circ j}(x) \neq \beta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$D$-independent small-points threshold and global-interpolation uniform boundedness]\label{thm:ms}
+For every integer $d \ge 2$ there exists an explicit constant $c_d > 0$ depending solely on $d$, and for every integer $D \ge 1$ there exists an effectively computable integer $B_{\mathrm{eff}}(d, D) \ge 1$ depending only on $(d, D)$, such that for every number field $K$ with $[K : \mathbb{Q}] \le D$ and every degree-$d$ rational map $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$,
+\[
+\#\bigl\{P \in \mathbb{P}^1(K) : \widehat{h}_f(P) \le c_d\, M(f, K)\bigr\} \;\le\; B_{\mathrm{eff}}(d, D).
+\]
+In particular, $\#\operatorname{PrePer}(f, \mathbb{P}^1(K)) \le B_{\mathrm{eff}}(d, D)$.
+\end{theorem}
+
+\noindent
+In particular, Theorem~\ref{thm:ms} reproves the effective $\mathbb{P}^1$ preperiodic bound of~\cite{PW26} with a $D$-independent threshold $c_d$ and the stronger twist-sensitive scale $M(f, K)$ via a global interpolation proof.
+
+\begin{theorem}[Twist-sensitive minimal-resultant Dynamical Lang, bounded-degree unions, and Latt\`es specialization]\label{thm:dl}
+For every $d \ge 2$ and $D \ge 1$, put $\kappa_{\mathrm{eff}}(d, D) := c_d\, d^{-B_{\mathrm{eff}}(d, D)} > 0$. Then for every number field $K$ with $[K : \mathbb{Q}] \le D$ and every degree-$d$ rational map $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$:
+\begin{enumerate}
+\item \textup{(Uniform Dynamical Lang in minimal $K$-model, moduli, and minimal-resultant scales)} Every wandering point $P \in \mathbb{P}^1(K)$ satisfies $\widehat{h}_f(P) > \kappa_{\mathrm{eff}}(d, D)\, M(f, K)$. Moreover, for any fixed projective moduli height $h_{\mathcal{M}_d}$ on $\mathcal{M}_d$, there exists an effectively computable $\kappa'_{\mathrm{eff}}(d, D, h_{\mathcal{M}_d}) > 0$ such that every wandering $P \in \mathbb{P}^1(K)$ satisfies
+\[
+\widehat{h}_f(P) \;>\; \kappa_{\mathrm{eff}}(d, D)\, M(f, K) \;\ge\; \kappa'_{\mathrm{eff}}(d, D, h_{\mathcal{M}_d})\,\max\bigl(1,\, h_{\mathcal{M}_d}(\langle f \rangle),\, \log\mathrm{N}_{K/\mathbb{Q}}\mathfrak{R}_{f/K}\bigr),
+\]
+capturing the minimal resultant ideal $\mathfrak{R}_{f/K}$ of~\cite[Conjecture~4.98]{Sil07} across all $K$-twists.
+\item \textup{(Bounded-degree union small points)} For every integer $e \ge 1$, setting $B_e := B_{\mathrm{eff}}(d, e D)$ and $\kappa_e := c_d d^{-B_e}$,
+\[
+\#\bigl\{P \in \mathbb{P}^1(\overline{K}) : [K(P) : K] \le e,\;\; \widehat{h}_f(P) \le \kappa_e\, M\bigl(f, K(P)\bigr)\bigr\} \;\le\; \sum_{i=1}^{B_e}\sum_{j=0}^{i-1}(d^i + d^j),
+\]
+and every qualifying point is preperiodic \textup{(}replacing $M(f, K(P))$ by $M(f, K)$ is false, as shown by $f_p(z) = p z^3$; Remark~\ref{rem:pz3}\textup{)}.
+\item \textup{(Effective Latt\`es Merel and full minimal-discriminant Lang--Silverman)} Specializing to flexible Latt\`es maps of elliptic curves $E / K$ yields an effective deduction of Merel's uniform torsion bound $\#E(K)_{\mathrm{tors}} \le 2 B_{\mathrm{eff}}(4, D)$ and of the effective uniform Lang--Silverman lower bound
+\[
+\widehat{h}_E(P) \;\ge\; \kappa_{\mathrm{eff}}^{\mathrm{ell}}(D)\,\max\bigl(1,\, h(j(E)),\, \log\mathrm{N}_{K/\mathbb{Q}}\mathfrak{D}_{E/K}\bigr)
+\]
+for every non-torsion $P \in E(K)$, including the minimal discriminant ideal $\mathfrak{D}_{E/K}$ across all $K$-twists.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Higher-dimensional split, non-degenerate skew-product, and effective triangular uniformity]\label{thm:higher}
+For every number field $K$ with $[K : \mathbb{Q}] \le D$:
+\begin{enumerate}
+\item Every split rational map $\Phi = (f_1, \dots, f_N) : (\mathbb{P}^1)^N_K \to (\mathbb{P}^1)^N_K$ ($\deg f_i = d_i \ge 2$) satisfies $\#\operatorname{PrePer}(\Phi, (\mathbb{P}^1)^N(K)) \le \prod_{i=1}^N B_{\mathrm{eff}}(d_i, D)$ together with factorwise effective Dynamical Lang bounds \textup{(}Proposition~\ref{prop:split}\textup{)}.
+\item Every dominant triangular rational skew product $\Phi : (\mathbb{P}^1)^N_K \dashrightarrow (\mathbb{P}^1)^N_K$ of base degree $d_1 \ge 2$ and generic fiber degrees at most $d_i \ge 2$ satisfies $\#\operatorname{PrePer}^{\mathrm{nd}}(\Phi, (\mathbb{P}^1)^N(K)) \le B_N^{\mathrm{skew}}(d_1, \dots, d_N; D)$ in the non-degenerate sense of Definition~\ref{def:nd-skew} \textup{(}Theorem~\ref{thm:skew}\textup{)}.
+\item Every triangular polynomial endomorphism $\Phi = (F_1, \dots, F_N)$ of $\mathbb{A}^N_K$ with constant nonzero leading coefficient in $X_i$ of degree $d_i \ge 2$ has at most $B_N^{\mathrm{aff}}(d_1, \dots, d_N; D)$ preperiodic points in $\mathbb{A}^N(K)$; and for any $d \ge 2$, every degree-$d$ homogeneous triangular endomorphism $[a_0 X_0^d : \widetilde{F}_1(X_0, X_1) : \dots : \widetilde{F}_N(X_0, \dots, X_N)]$ of $\mathbb{P}^N_K$ with nonzero $X_i^d$-coefficients $a_i \in K^\times$ has at most $1 + \sum_{m=1}^N B_m^{\mathrm{aff}}(d, \dots, d; D)$ preperiodic points in $\mathbb{P}^N(K)$ \textup{(}Theorem~\ref{thm:tri}, making effective the qualitative projective reduction noted in~\cite{Ter26}\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Overview of the method}
+
+Our proof bypasses Berkovich potential theory and local dynamical Green-function separation entirely. In Sections~\ref{sec:interp}--\ref{sec:uniform} (proving Theorems~\ref{thm:ms} and~\ref{thm:dl} concisely), we combine three elementary global ingredients: (1)~inverting equidistribution by averaging cross-ratio heights globally on $U = T \cup f(T)$ and applying $(2d+1)$-point linear interpolation (compare~\cite{Ter26}) to force $M(f, K) \le A_d(1 + H)$ directly; (2)~controlling good-prime collisions in one shot via Baker's homogeneous digit determinant~\cite[Proposition~2.6]{Bak06} (compare~\cite{Ben07}), proved here in arbitrary characteristic including inseparable reduction; and (3)~product amplification on $(\mathbb{P}^1)^m$ (Figure~\ref{fig:amp}), paying both bad primes ($\le J M$) and $d(E) \le C_* M$ once while the cross-ratio lower bound grows linearly as $m a M / 4$.
+
+After establishing higher-dimensional uniformity in Section~\ref{sec:higher-dim} (Theorem~\ref{thm:higher}), we prove our two headline orbit-arithmetic theorems in Sections~\ref{sec:cosets}--\ref{sec:s-integral}: for Theorem~\ref{thm:cosets}, we introduce a probabilistic row-sparsification argument ($p = 1/(4t)$) on local proximity matrices to defeat arbitrarily large simultaneous translations of zeros and poles in the early range, paired with a depth-$5$ Riemann--Hurwitz three-preimage lemma and a triangular valuation minor via Theorem~\ref{thm:vojta}(3) in the late range; for Theorem~\ref{thm:s-int}, the same depth-$5$ framework eliminates the polylogarithmic losses of~\cite{Yap26} using solely $1$-dimensional Vojta, and a depth-$\le 8$ off-cycle preimage branch handles uniform primitive prime divisors at periodic targets.
+
+\section{Height conventions, moduli comparison, and truncated Vojta}\label{sec:prelim}
+
+\subsection{Places, normalized absolute values, and Weil heights}
+
+Let $K$ be a number field with set of places $M_K = M_K^0 \sqcup M_K^\infty$ (finite and archimedean places). For each $v \in M_K$, let $|\cdot|_v$ be the unique absolute value extending the standard $p$-adic or archimedean absolute value on $\mathbb{Q}$, and set the normalized local weight
+\[
+w_v \;:=\; \frac{[K_v : \mathbb{Q}_v]}{[K : \mathbb{Q}]}, \qquad \text{so that} \qquad \sum_{v \mid p} w_v = 1, \quad \sum_{v \mid \infty} w_v = 1,
+\]
+and the product formula reads $\sum_{v \in M_K} w_v \log|\alpha|_v = 0$ for every $\alpha \in K^\times$. At a finite place $v \in M_K^0$ above $p$ with residue field $\kappa(v)$, ramification index $e_v = e(v/p)$, residue degree $f_v = [\kappa(v) : \mathbb{F}_p]$, and uniformizer $\pi_v$, we have $|\pi_v|_v = p^{-1/e_v} = (\#\kappa(v))^{-1/(e_v f_v)}$; since $[K_v : \mathbb{Q}_p] = e_v f_v$ and $\log\#\kappa(v) = f_v \log p$, the ramification index cancels identically in the normalized prime weight
+\[
+\nu_v \;:=\; \frac{\log\#\kappa(v)}{[K : \mathbb{Q}]} \;=\; w_v \log|\pi_v|_v^{-1}.
+\]
+We write $\epsilon_v := 1$ if $v \in M_K^\infty$ and $\epsilon_v := 0$ if $v \in M_K^0$. In any sum of local quantities, weights are taken over the field of summation.
+
+For $P = [x_0 : \dots : x_n] \in \mathbb{P}^n(K)$, write $\|P\|_v := \max_{0 \le i \le n} |x_i|_v$ and define the absolute logarithmic Weil height~\cite{HS00} by $h(P) := \sum_{v \in M_K} w_v \log\|P\|_v$. For $\alpha \in K$, set $h(\alpha) := h([1 : \alpha]) = \sum_{v \in M_K} w_v \log^+|\alpha|_v$, where $\log^+ t := \log\max(1, t)$. For column vectors $p = (p_0, p_1), q = (q_0, q_1)$, write $p \wedge q := p_0 q_1 - p_1 q_0$. For a nonzero pair of homogeneous binary forms $F = (F_0, F_1)$ of degree $d$ over $K$, write $\|F\|_v$ for the maximum $v$-adic absolute value of all $2d + 2$ coefficients of $F_0$ and $F_1$, and $h(F) := \sum_{v \in M_K} w_v \log\|F\|_v$; when $\gcd(F_0, F_1) = 1$, $h_{\mathrm{coeff}}(f) := h(F)$ depends only on $f = [F_0 : F_1]$.
+
+\subsection{Comparison with projective moduli heights}
+
+Let $\mathcal{M}_d = \mathrm{Rat}_d /\!\!/ \mathrm{PGL}_2$ be the coarse moduli space of degree-$d$ rational maps on $\mathbb{P}^1$, an affine geometric quotient over $\mathbb{Q}$~\cite{Sil98, Sil07}. Fix any locally closed immersion $\iota : \mathcal{M}_d \hookrightarrow \mathbb{P}^N_{\mathbb{Q}}$ over $\mathbb{Q}$ (for example from $\overline{\mathcal{M}}_d$ or from a finite tuple of common-degree homogeneous $\mathrm{SL}_2$-invariants with no common zero on $\mathrm{Rat}_d$), and set $h_{\mathcal{M}_d}(\langle f \rangle) := h(\iota(\langle f \rangle))$.
+
+\begin{proposition}[Moduli-height comparison]\label{prop:moduli}
+For any fixed locally closed immersion $\iota : \mathcal{M}_d \hookrightarrow \mathbb{P}^N_{\mathbb{Q}}$ over $\mathbb{Q}$, there exists an explicit constant $C_{\mathrm{mod}} = C_{\mathrm{mod}}(d, \iota) \ge 1$ such that for every number field $K$ and every degree-$d$ rational map $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$,
+\[
+\max\bigl(1,\, h_{\mathcal{M}_d}(\langle f \rangle)\bigr) \;\le\; C_{\mathrm{mod}}\, M(f, K).
+\]
+\end{proposition}
+
+The proof is completely unconditional and is given in Appendix~\ref{app:moduli}.
+
+\subsection{The effective truncated Vojta inequality}\label{sec:premise}
+
+Our five main theorems (Theorems~\ref{thm:cosets}--\ref{thm:higher}) build on Theorem~A and Corollary~1.1 (together with field-enlargement monotonicity on pp.~2--3) of~\cite{OAI26}, which we recall here in the exact normalization used throughout the paper.
+
+For a number field $F$, put $d(F) := [F : \mathbb{Q}]^{-1} \log|\operatorname{Disc} F|$. For a smooth proper integral $K$-variety $X$ with reduced geometric normal-crossings divisor $\mathcal{D}$, a finite set $S$ of places of $K$ containing $M_K^\infty$, a proper model $\mathcal{X}$ over $\mathcal{O}_{K, S_0}$ ($S_0 \supseteq S$) with closed subscheme $\mathfrak{D}$ of generic support $\mathcal{D}$, and $x \in (X \setminus \mathcal{D})(\overline{K})$ with $F = K(x)$, put
+\[
+N_S^{(1)}(\mathcal{D}, x) \;:=\; \frac{1}{[F : \mathbb{Q}]} \sum_{\substack{w \in M_F^0,\; w \nmid S_0 \\ x \bmod w \in \mathfrak{D}}} \log\#\kappa(w),
+\]
+counting each contact place $w$ at most once. For any finite extension $E \supseteq F$, $N_{E, S}^{(1)}(\mathcal{D}, x)$ denotes the corresponding sum normalized over $E$, and $N_E^{(1)}(\mathcal{D}, x)$ abbreviates $N_{E, \{\infty\}}^{(1)}(\mathcal{D}, x)$.
+
+\begin{theorem}[Effective truncated Vojta inequality; {\cite[Theorem~A and Corollary~1.1, pp.~2--3]{OAI26}}, cf.\ {\cite[Conjecture~2.3]{Voj98}}]\label{thm:vojta}
+Let $X$ be smooth, proper, and integral over a number field $K$, let $\mathcal{D}$ be a reduced geometric normal-crossings divisor on $X$, and let $A$ be a big line bundle on $X$.
+\begin{enumerate}
+\item Given finite explicit presentations of $X, \mathcal{D}, S$, the integral model, height presentations for $K_X + \mathcal{D}$ and $A$, an integer $r_0 \ge 1$, and a rational number $\varepsilon > 0$, one can compute a proper closed $K$-subset $Z \subsetneq X$ containing $\mathcal{D}$ and a positive integer $C_{\mathrm{V}}$ such that for every $x \in (X \setminus Z)(\overline{K})$ with $F = K(x)$ and $[F : K] \le r_0$,
+\[
+h_{K_X + \mathcal{D}}(x) \;\le\; d(F) + N_S^{(1)}(\mathcal{D}, x) + \varepsilon h_A(x) + C_{\mathrm{V}}.
+\]
+\item \textup{(Field-enlargement monotonicity)} For any finite extension $E / F$ of number fields and any $x \in (X \setminus \mathcal{D})(F)$, $d(F) + N_{F, S}^{(1)}(\mathcal{D}, x) \le d(E) + N_{E, S}^{(1)}(\mathcal{D}, x)$.
+\item \textup{(Three-marked line, Corollary~1.1)} For every integer $b \ge 1$ and rational $\eta > 0$, one can compute $C_{\mathrm{3mk}}(b, \eta) \in \mathbb{Z}_{\ge 1}$ such that for every $x \in \overline{\mathbb{Q}} \setminus \{0, 1\}$ with $[\mathbb{Q}(x) : \mathbb{Q}] \le b$ and every number field $E \supseteq \mathbb{Q}(x)$,
+\[
+h(x) \;\le\; (1 + \eta)\Bigl(N_E^{(1)}\bigl([0] + [1] + [\infty],\, x\bigr) + d(E) + C_{\mathrm{3mk}}(b, \eta)\Bigr),
+\]
+with respect to $\mathbb{P}^1_{\mathbb{Z}}$ and $S = S_0 = \{\infty\}$.
+\end{enumerate}
+\end{theorem}
+
+In this paper, Theorem~\ref{thm:vojta}(1) is applied exclusively over $K = \mathbb{Q}$ to the $m$-fold product $Y = (\mathbb{P}^1)^m$ with reduced normal-crossings divisor $\mathcal{D} = \sum_{j=1}^m \pi_j^*([0] + [1] + [\infty])$, $S = \{\infty\}$, standard integral model $(\mathbb{P}^1_{\mathbb{Z}})^m$, and $K_Y + \mathcal{D} = A = \mathcal{O}(1, \dots, 1)$ presented identically by the Segre embedding (giving $h_{K_Y + \mathcal{D}}(t_1, \dots, t_m) = h_A(t_1, \dots, t_m) = \sum_{j=1}^m h(t_j)$). Product amplification in Section~\ref{sec:uniform} uses two key features of Theorem~\ref{thm:vojta}(1): the coefficient $1$ of $d(F)$ is independent of $\dim Y = m$, and $N_S^{(1)}$ truncates the total boundary divisor once per place across all $m$ coordinates. By contrast, Theorem~\ref{thm:s-int}(1) with its initial logarithmic term uses solely the $1$-dimensional specialization Theorem~\ref{thm:vojta}(3).
+
+\section{Choosing coordinates by interpolation}\label{sec:interp}
+
+There are two coordinate choices in our proof. We estimate the cost of bad primes in a model of minimum coefficient height over $K$, and separately choose three points of the configuration as projective coordinates to bound that minimum from above. The bridge between the two models is the cross ratio, which is invariant under simultaneous $\mathrm{PGL}_2$-conjugation.
+
+\subsection{Heights and reduction}
+
+Let $d \ge 2$, and set
+\[
+\mathcal{F}(r) \;:=\; \prod_{i=1}^r i, \qquad C \;=\; C(d) \;:=\; 2d + \mathcal{F}(2d), \qquad J \;=\; J(d) \;:=\; 2d + 1 + \mathcal{F}(2d).
+\]
+
+\begin{proposition}[Height comparison]\label{prop:height-comp}
+For every degree-$d$ rational map $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$ and every $P \in \mathbb{P}^1(\overline{K})$,
+\begin{equation}\label{eq:height-comp}
+\bigl|h(P) - \widehat{h}_f(P)\bigr| \;\le\; C\bigl(1 + h_{\mathrm{coeff}}(f)\bigr).
+\end{equation}
+The Call--Silverman canonical height $\widehat{h}_f$~\cite{CS93} is nonnegative, satisfies $\widehat{h}_f(f(P)) = d\,\widehat{h}_f(P)$, is invariant under simultaneous $\mathrm{PGL}_2(\overline{K})$-conjugation, and vanishes precisely on preperiodic points.
+\end{proposition}
+
+\begin{proof}
+Evaluating a coprime homogeneous lift $F = (F_0, F_1)$ on a lift $p$ of $P$ gives $\|F(p)\|_v \le (d + 1)^{\epsilon_v} \|F\|_v \|p\|_v^d$. Conversely, the linear map sending pairs of binary forms of degree $d - 1$ to their scalar product with $(F_0, F_1)$ has determinant $\pm\operatorname{Res}(F) \neq 0$ in monomial bases. Its adjugate expresses $\operatorname{Res}(F)$ times any monomial of degree $2d - 1$ as a combination of $F_0, F_1$ with coefficient forms of degree $d - 1$ whose coefficients are signed minors of order $2d - 1$. Evaluating at the monomial of largest modulus at $p$ yields
+\[
+|\operatorname{Res}(F)|_v \|p\|_v^{2d-1} \;\le\; \mathcal{F}(2d)^{\epsilon_v} \|F\|_v^{2d-1} \|p\|_v^{d-1} \|F(p)\|_v.
+\]
+Summing logarithms via the product formula yields
+\[
+d\, h(P) - (2d - 1) h_{\mathrm{coeff}}(f) - \log \mathcal{F}(2d) \;\le\; h(f(P)) \;\le\; d\, h(P) + h_{\mathrm{coeff}}(f) + \log(d + 1).
+\]
+Telescoping along the forward orbit with weights $d^{-i-1}$ proves convergence of the limit defining $\widehat{h}_f(P)$,~\eqref{eq:height-comp}, nonnegativity, and $\widehat{h}_f(f(P)) = d\,\widehat{h}_f(P)$. A fixed projectivity changes Weil height by a bounded amount, so dividing by $d^i$ proves conjugacy invariance. Finite orbits have canonical height zero; conversely,~\eqref{eq:height-comp} bounds ordinary heights along any orbit of canonical height zero, which lies in a single number field, so Northcott's theorem forces finiteness.
+\end{proof}
+
+Fix $f$ over $K$ with $[K : \mathbb{Q}] \le D$. The minimum $M = M(f, K) = 1 + \min_{\gamma \in \mathrm{PGL}_2(K)} h_{\mathrm{coeff}}(\gamma \circ f \circ \gamma^{-1})$ is attained by Northcott's theorem on $\mathbb{P}^{2d+1}(K)$. Throughout Sections~\ref{sec:interp}--\ref{sec:uniform} (until Section~\ref{sec:dl-proof}), replace $f$ by a minimizing $K$-conjugate and normalize one nonzero coefficient of its coprime lift $F$ to $1$. These choices enter existence arguments only; computing our uniform constants requires neither finding a minimizing conjugate nor deciding conjugacy.
+
+\begin{lemma}[Common set of bad primes and minimal resultant]\label{lem:bad-primes}
+Let $F = (F_0, F_1)$ be any coprime homogeneous lift of a degree-$d$ rational map with one nonzero coefficient normalized to $1$. Over any number field $E$ containing the normalized coefficients of $F$, call a finite place $v \in M_E^0$ \emph{good} for $F$ if all coefficients of $F$ are $v$-integral and $\operatorname{Res}(F)$ is a $v$-unit, and let $\mathcal{B}_E(F)$ denote the complementary finite places (writing $\mathcal{B}_E$ for a minimizing lift over $K$). Then
+\begin{equation}\label{eq:bad-primes}
+\sum_{v \in \mathcal{B}_E(F)} \nu_v \;\le\; J\bigl(1 + h(F)\bigr); \qquad \text{in particular,}\quad \sum_{v \in \mathcal{B}_E} \nu_v \;\le\; J M.
+\end{equation}
+Moreover, for a minimizing model over $K$ and the minimal resultant ideal $\mathfrak{R}_{f/K}$,
+\begin{equation}\label{eq:min-res}
+\frac{\log\mathrm{N}_{K/\mathbb{Q}}\mathfrak{R}_{f/K}}{[K : \mathbb{Q}]} \;\le\; 2d\, h_{\mathrm{coeff}}(f) + \log \mathcal{F}(2d) \;\le\; J M.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At each finite place $v$, scaling $F$ locally to be primitive integral gives normalized log resultant size $w_v(2d\log\|F\|_v - \log|\operatorname{Res}(F)|_v)$, since $\operatorname{Res}$ is homogeneous of degree $2d$. Summing over finite places gives at most $2d\, h(F) + \log \mathcal{F}(2d)$ by the product formula and determinant bound at infinity; taking the local minimum over conjugates~\cite[\S 4.11]{Sil07} (see also~\cite{Rum15}) only decreases each exponent, proving~\eqref{eq:min-res}. For~\eqref{eq:bad-primes}, wherever $F$ is integral it is primitive, so a non-unit resultant contributes at least $\nu_v$; wherever $F$ is non-integral we charge $\nu_v$ to $w_v\log\|F\|_v$, which sums to at most $h(F)$ because one coefficient equals $1$. Combining both gives at most $(2d + 1) h(F) + \log \mathcal{F}(2d) \le J(1 + h(F))$.
+\end{proof}
+
+\subsection{Recovering the map from a configuration}
+
+For pairwise distinct $A, B, C', P \in \mathbb{P}^1$, let $[A, B, C', P]$ be the value at $P$ of the projectivity sending $(A, B, C') \mapsto (0, 1, \infty)$:
+\begin{equation}\label{eq:cross-ratio}
+[A, B, C', P] \;=\; \frac{(p \wedge a)(b \wedge c')}{(p \wedge c')(b \wedge a)}.
+\end{equation}
+Bounding both products in homogeneous coordinates (factor at most $2$ per bracket at infinity) yields
+\begin{equation}\label{eq:cr-height}
+h\bigl([A, B, C', P]\bigr) \;\le\; h(A) + h(B) + h(C') + h(P) + 2\log 2.
+\end{equation}
+At any finite place where the four reductions are pairwise distinct, $[A, B, C', P]$ reduces away from $\{0, 1, \infty\}$, since~\eqref{eq:cross-ratio} defines the same projectivity on the residue line. The $(2d+1)$-point cross-multiplication interpolation below is closely related to the field-of-definition interpolation lemma in~\cite{Ter26}; here we pair it with the global cross-ratio average $H$ to bound the twist-sensitive minimal $K$-model scale $M(f, K)$ directly from above without local separation.
+
+\begin{proposition}[Global $(2d+1)$-point interpolation]\label{prop:interp}
+Put $k := 2d + 1$ and $A_d := 1 + 4d k + \mathcal{F}(k)$. Let $T \subset \mathbb{P}^1(K)$ be finite of size $\#T \ge k$, and set
+\[
+U \;:=\; T \cup f(T), \qquad N \;:=\; \#U, \qquad H \;:=\; \operatorname{avg}_{A, B, C', P \in U}^{*} h\bigl([A, B, C', P]\bigr),
+\]
+where $\operatorname{avg}^{*}$ denotes the uniform average over ordered tuples with pairwise distinct entries. Then
+\begin{equation}\label{eq:interp}
+M \;\le\; 1 + 4d k H + \log \mathcal{F}(k) \;\le\; A_d(1 + H).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Averaging over ordered triples $(A, B, C')$ produces a projectivity $\gamma \in \mathrm{PGL}_2(K)$ such that $\sum_{P \in U} h(\gamma(P)) \le (N - 3) H$ (the three anchors contribute zero). Because elements of $U$ are distinct and each image has at most $d$ distinct preimages under $f$,
+\[
+\sum_{P \in T} \bigl(d\, h(\gamma(P)) + h(\gamma(f(P)))\bigr) \;\le\; 2d N H \;\le\; 4d\,(\#T)\, H.
+\]
+Selecting $k$ summands of least size gives $k$ distinct points $P_1, \dots, P_k \in T$ with $\sum_{i=1}^k (d\, h(X_i) + h(Y_i)) \le 4d k H$, where $X_i := \gamma(P_i)$ and $Y_i := \gamma(f(P_i))$.
+
+On an unknown pair $G = (G_0, G_1)$ of binary forms of degree $d$ ($2d + 2$ unknown coefficients), impose the $k = 2d + 1$ linear equations $G(X_i) \wedge Y_i = 0$ ($1 \le i \le k$). This $(2d+1) \times (2d+2)$ matrix has rank $k$: if $G_*$ is a coprime lift of $\gamma \circ f \circ \gamma^{-1}$, then $G \wedge G_*$ is a binary form of degree $2d$ vanishing at $k = 2d + 1$ distinct points, hence identically zero, so coprimality of $G_*$ forces $G$ to be a scalar multiple of $G_*$ (even if $G$ vanishes simultaneously at some $X_i$). Row $i$ has projective height $d\, h(X_i) + h(Y_i)$ because pure powers appear among the monomials. The vector of signed maximal minors spans the $1$-dimensional kernel, and determinant expansion bounds its projective height by $\sum_{i=1}^k (d\, h(X_i) + h(Y_i)) + \log \mathcal{F}(k) \le 4d k H + \log \mathcal{F}(k)$. Since $\gamma \in \mathrm{PGL}_2(K)$, the minimum $M - 1$ is at most this coefficient height, proving~\eqref{eq:interp}.
+\end{proof}
+
+\section{Collisions at primes of good reduction}\label{sec:collisions}
+
+Work over a number field $E$ containing the normalized coefficients of $F$ and the points under consideration. For distinct $P, Q \in \mathbb{P}^1(E)$ set
+\[
+N_g(P, Q) \;:=\; \sum_{\substack{v \in M_E^0 \setminus \mathcal{B}_E \\ \bar{P} = \bar{Q}}} \nu_v,
+\]
+and for $t \in E \setminus \{0, 1\}$ write $N_g(t)$ for the sum of $\nu_v$ over good places $v \notin \mathcal{B}_E$ where $\bar{t} \in \{0, 1, \infty\}$. We bound the average of $N_g(P, Q)$ globally by a determinant, requiring no local distribution hypotheses at bad places.
+
+\subsection{Baker's homogeneous digit basis in arbitrary characteristic}
+
+\begin{lemma}[Unit change-of-basis determinant]\label{lem:baker-basis}
+Let $\ell \ge 1$ and $s := d^\ell$. Over any field over which $F$ defines a degree-$d$ rational map, the $s$ binary forms of degree $s - 1$,
+\begin{equation}\label{eq:baker-basis}
+B_{\mathbf{a}}(X, Y) \;:=\; \prod_{j=0}^{\ell - 1} \bigl(F_0^{\circ j}(X, Y)\bigr)^{a_j} \bigl(F_1^{\circ j}(X, Y)\bigr)^{d - 1 - a_j}, \qquad 0 \le a_j < d,
+\end{equation}
+form a basis in degree $s - 1$ (where $F^{\circ 0} = (X, Y)$ and composition takes place without rescaling). At every good place $v \notin \mathcal{B}_E$, the change-of-basis matrix from the monomial basis has unit determinant.
+\end{lemma}
+
+\begin{proof}
+This is Baker's basis~\cite[Proposition~2.6]{Bak06} in degree $s - 1$, proved here directly in arbitrary characteristic (including inseparable reduction). Each form has degree $(d - 1)\sum_{j=0}^{\ell - 1} d^j = s - 1$. Dehomogenizing and dividing by the nonzero rational function $\prod_{j < \ell} (F_1^{\circ j}(z, 1))^{d-1}$ transforms~\eqref{eq:baker-basis} into $\prod_{j < \ell} (f^{\circ j}(z))^{a_j}$.
+
+Over any ground field $k_0$, write $f(z) = g(z)/h_0(z)$ in lowest terms. The polynomial $g(Z) - T h_0(Z)$ is primitive over $k_0[Z]$ and linear in $T$, hence irreducible in $k_0[Z, T]$. Having degree $d$ in $Z$, it remains irreducible over $k_0(T)$ in $Z$, so $[k_0(z) : k_0(f(z))] = d$ even when $f$ is inseparable. Grouping a putative linear relation by $a_0$ and using linear independence of $1, z, \dots, z^{d-1}$ over $k_0(f(z))$ yields a relation of length $\ell - 1$ in $f(z)$ for each $a_0$. Since substitution by the nonconstant map $f$ is injective, induction gives linear independence, and dimension counting gives a basis. At every good place $v$, the change-of-basis matrix is $v$-integral and reduces modulo $v$ to the basis matrix for the degree-$d$ reduction $\bar{f}$ over $\kappa(v)$, so its determinant is a $v$-unit.
+\end{proof}
+
+\subsection{The evaluation determinant}
+
+\begin{proposition}[Global good-prime collision bound]\label{prop:det}
+Let $F$ be the normalized minimizing lift of $f$ over $K$ (so $1 + h(F) = M$). For any finite subset $U \subset \mathbb{P}^1(E)$ of size $\#U \ge s = d^\ell$,
+\begin{equation}\label{eq:det-bound}
+\operatorname{avg}_{P, Q \in U}^{*} N_g(P, Q) \;\le\; 2\operatorname{avg}_{P \in U} \widehat{h}_f(P) \;+\; \frac{2(d - 1)\ell C M + 2\log s}{s - 1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Pick any $s$ distinct points $P_1, \dots, P_s \in U$ with lifts $p_i \in E^2 \setminus \{0\}$. The evaluation matrix $(B_{\mathbf{a}}(p_i))_{i, \mathbf{a}}$ has nonzero determinant $W$, since no nonzero binary form of degree $s - 1$ vanishes at $s$ distinct points of $\mathbb{P}^1$. Set
+\[
+R_v \;:=\; (d - 1)\sum_{i=1}^s \sum_{j=0}^{\ell - 1} \log\|F^{\circ j}(p_i)\|_v.
+\]
+Each term in the Leibniz expansion of $W$ has $v$-adic modulus at most $\exp(R_v)$, so at every place $v \in M_E$,
+\begin{equation}\label{eq:det-all}
+R_v - \log|W|_v \;\ge\; -\epsilon_v \log \mathcal{F}(s).
+\end{equation}
+At any good finite place $v \notin \mathcal{B}_E$, a primitive lift has nonzero reduction under $\bar{F}$, so $\|F(p)\|_v = \|p\|_v^d$ and therefore $R_v = (s - 1)\sum_{i=1}^s \log\|p_i\|_v$. By Lemma~\ref{lem:baker-basis}, $|W|_v$ equals the $v$-adic modulus of the monomial evaluation determinant, which equals $|\prod_{i < i'} (p_i \wedge p_{i'})|_v$ by the homogeneous Vandermonde identity. Hence, at every good place $v$,
+\begin{equation}\label{eq:det-good}
+R_v - \log|W|_v \;=\; \sum_{1 \le i < i' \le s} \log\frac{\|p_i\|_v \|p_{i'}\|_v}{|p_i \wedge p_{i'}|_v}.
+\end{equation}
+Each summand on the right is nonnegative, and after multiplying by $w_v$ is at least $\nu_v$ whenever $\bar{P}_i = \bar{P}_{i'}$. Summing~\eqref{eq:det-good} over good places and~\eqref{eq:det-all} over all other places, the product formula for $W$ and~\eqref{eq:height-comp} yield
+\begin{equation}\label{eq:det-sum}
+\begin{aligned}
+\sum_{1 \le i < i' \le s} N_g(P_i, P_{i'})
+&\;\le\; (d - 1)\sum_{i=1}^s \sum_{j=0}^{\ell - 1} h\bigl(f^{\circ j}(P_i)\bigr) + \log \mathcal{F}(s) \\
+&\;\le\; (s - 1)\sum_{i=1}^s \widehat{h}_f(P_i) + (d - 1) s \ell C M + s \log s.
+\end{aligned}
+\end{equation}
+Dividing by $\binom{s}{2}$ and averaging over all $s$-element subsets of $U$ proves~\eqref{eq:det-bound}.
+\end{proof}
+
+\section{Product amplification, Dynamical Lang, and Latt\`es specialization}\label{sec:uniform}
+
+We now combine the interpolation lower bound (Proposition~\ref{prop:interp}) with the good-prime collision upper bound (Proposition~\ref{prop:det}). Passing to an $m$-fold product $(\mathbb{P}^1)^m$ pays both the field root discriminant $d(E)$ and the bad-prime budget $\mathcal{B}_E$ once, while the cross-ratio lower bound grows linearly with $m$ (Figure~\ref{fig:amp}).
+
+\subsection{Proof of Theorem~\ref{thm:ms}}\label{sec:proof-ms}
+
+Set the explicit parameters
+\begin{equation}\label{eq:params}
+a \;:=\; \frac{1}{2 A_d}, \qquad c_d \;:=\; \frac{a}{400 d}, \qquad L \;:=\; 4(C + 1) + 2, \qquad \rho \;:=\; \frac{a}{8 L}.
+\end{equation}
+Notice that $c_d > 0$ depends solely on $d$, independently of the field degree bound $D$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.90\textwidth,
+  height=4.8cm,
+  xlabel={Product dimension $m$ in $(\mathbb{P}^1)^m$ (normalized by $m_0 := 4(C_* + J)/a$)},
+  ylabel={Budget / $((C_* + J)M)$},
+  xmin=0, xmax=2.25,
+  ymin=0, ymax=2.45,
+  xtick={0, 0.5, 1.0, 1.5, 2.0},
+  xticklabels={$0$, $0.5\,m_0$, $m_0$, $1.5\,m_0$, $2.0\,m_0$},
+  ytick={0, 0.5, 1.0, 1.5, 2.0},
+  grid=both,
+  grid style={black!10},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize\bfseries},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=1, font=\scriptsize, fill=white, draw=black!35, cells={anchor=west}},
+]
+  \fill[green!12] (axis cs:1.0, 0) rectangle (axis cs:2.25, 2.45);
+  \addplot[domain=0:2.25, samples=2, green!42!black, line width=1.8pt] {x};
+  \addlegendentry{Cross-ratio lower bound: $\frac{m a}{4}\, M$ (grows linearly with $m$)}
+  \addplot[domain=0:2.25, samples=2, red!68!black, dashed, line width=1.6pt] {1.0};
+  \addlegendentry{Fixed Vojta cost: $d(E) + \sum_{v \in \mathcal{B}_E} \nu_v \le (C_* + J)M$ (paid once)}
+  \addplot[domain=0:2.25, samples=2, orange!75!black, dotted, line width=1.2pt] {1.15};
+  \addlegendentry{Cost plus additive constant $(C_* + J)M + C_{\mathrm{V}, 0}$ (at $(C_* + J)M = C_{\mathrm{V}, 0}/0.15$)}
+  \draw[black!75, densely dotted, line width=0.9pt] (axis cs:1.0, 0) -- (axis cs:1.0, 2.45);
+  \filldraw[fill=green!55!black, draw=black, thick] (axis cs:1.0, 1.0) circle (2.8pt);
+  \node[font=\scriptsize\bfseries, text=green!35!black, anchor=west, align=left,
+        fill=white, fill opacity=0.90, text opacity=1, inner sep=2pt, rounded corners=1.5pt]
+        at (axis cs:1.06, 0.44)
+        {Amplification regime $m > 4(C_* + J + 1)/a$:\\[1pt]
+         $\bigl(\tfrac{m a}{4} - C_* - J\bigr)M \le C_{\mathrm{V},0} \implies M \le C_{\mathrm{V},0}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Product amplification mechanism on $(\mathbb{P}^1)^m$ (Section~\ref{sec:proof-ms}). Applying Theorem~\ref{thm:vojta}(1) over $\mathbb{Q}$ to $(\mathbb{P}^1)^m$ counts every bad prime in $\mathcal{B}_E$ at most once across all $m$ factors and pays $d(E)$ once (flat red dashed line), whereas summing the per-coordinate cross-ratio gap $h(t_j)/2 - N_g(t_j) \ge a M / 4$ grows linearly in $m$ (solid green line). Choosing $m > 4(C_* + J + 1)/a$ immediately forces $M \le C_{\mathrm{V}, 0}$.}
+\label{fig:amp}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ms}]
+Take any finite subset $T \subset \mathbb{P}^1(K)$ of points satisfying $\widehat{h}_f(P) \le c_d M$, and put $U := T \cup f(T)$ and $N := \#U$. Every point of $U$ has canonical height at most $d c_d M$, hence ordinary height at most $(C + 1)M$ by~\eqref{eq:height-comp}. Let $E \subseteq K$ be the subfield generated over $\mathbb{Q}$ by the normalized coefficients of $F$ together with all finite affine coordinates of points in $U$. Starting from the coefficient field, adjoin point coordinates only when they strictly enlarge the field; at most $D$ coordinates suffice. Bounding the maximum at each place by the product of separate maxima (including $1$), the joint affine height of these generators is at most $(1 + D(C + 1))M$. Lemma~\ref{lem:disc} (Appendix~\ref{app:disc}) therefore gives
+\begin{equation}\label{eq:dE-bound}
+d(E) \;\le\; C_* M, \qquad C_* \;:=\; D + 2D\bigl(1 + D(C + 1)\bigr).
+\end{equation}
+We keep $M = M(f, K)$ fixed throughout; all prime sums below are taken over $E$, with no bound on $d(K)$ needed (as in the greedy-generator discriminant step of~\cite{Ter26}, here coupled to our twist-sensitive $M(f, K)$ bound).
+
+Choose $\ell \ge 1$ (depending only on $d$) so that
+\[
+\frac{2(d - 1)\ell C + 2d \ell}{d^\ell - 1} \;\le\; \frac{a}{200},
+\]
+and set $s := d^\ell$. Assume first that $\#T \ge \max(k, s)$ and $M \ge 2 A_d$. Then~\eqref{eq:interp} gives $H \ge a M$. Proposition~\ref{prop:det}, $\log s \le d \ell$, and~\eqref{eq:params} yield
+\[
+\operatorname{avg}_{P, Q \in U}^{*} N_g(P, Q) \;\le\; \left(2d c_d + \frac{a}{200}\right)M \;=\; \frac{a M}{100}.
+\]
+For any ordered quadruple $(A, B, C', P)$ of distinct points in $U$, every good prime at which $t := [A, B, C', P]$ meets $\{0, 1, \infty\}$ is a collision prime for one of the six unordered pairs among $\{A, B, C', P\}$. Hence
+\[
+\operatorname{avg}^{*} N_g(t) \;\le\; \frac{6 a M}{100}, \qquad \operatorname{avg}^{*}\!\left(\frac{h(t)}{2} - N_g(t)\right) \;\ge\; \frac{11 a M}{25}.
+\]
+By~\eqref{eq:cr-height}, $h(t) \le L M$ for every quadruple. Thus at least a fraction $\rho$ of ordered quadruples satisfy
+\begin{equation}\label{eq:gap-quad}
+\frac{h(t)}{2} - N_g(t) \;\ge\; \frac{a M}{4},
+\end{equation}
+else the average on the left would be at most $a M / 4 + \rho L M = 3 a M / 8$. Fixing a triple $(A, B, C')$ achieving at least the mean proportion leaves at least $\rho(N - 3)$ fourth points $P$ satisfying~\eqref{eq:gap-quad}. Because $P \mapsto [A, B, C', P]$ is injective, their cross ratios form a subset $X \subset E \setminus \{0, 1\}$ of size $\#X \ge \rho(N - 3)$.
+
+Choose an integer $m \ge 1$ (depending only on $d, D$) satisfying
+\[
+\frac{m a}{4} \;>\; C_* + J + 1.
+\]
+Apply Theorem~\ref{thm:vojta}(1) over $\mathbb{Q}$ to $Y = (\mathbb{P}^1)^m$ with reduced normal-crossings divisor $\mathcal{D} = \sum_{j=1}^m \pi_j^*([0] + [1] + [\infty])$, standard integral model $(\mathbb{P}^1_{\mathbb{Z}})^m$, $S = \{\infty\}$, degree bound $D$, tolerance $\varepsilon = 1/2$, and $K_Y + \mathcal{D} = A = \mathcal{O}(1, \dots, 1)$ via the Segre embedding. This effectively computes a proper closed $\mathbb{Q}$-subset $Z \subsetneq Y$ containing $\mathcal{D}$ and a positive integer $C_{\mathrm{V}, 0}$ depending only on $(d, D)$. In the dense standard affine chart $\mathbb{A}^m \subset Y$, pick a nonzero defining polynomial vanishing on $Z \cap \mathbb{A}^m$ and let $\Delta$ be its total degree (effectively computable from the equations of $Z$).
+
+If $\rho(N - 3) > \Delta$, then the Cartesian grid $X^m$ contains a tuple $\mathbf{t} = (t_1, \dots, t_m) \notin Z$ (a polynomial of degree strictly less than $\#X$ in each variable vanishing on $X^m$ vanishes identically by successive univariate interpolation; $\mathbf{t}$ may have repeated coordinates, and Theorem~\ref{thm:vojta}(1) is applied strictly off $Z$). Set $E_0 := \mathbb{Q}(\mathbf{t}) \subseteq E$, so $[E_0 : \mathbb{Q}] \le D$. Enlarging $E_0$ to $E$ via Theorem~\ref{thm:vojta}(2) and noting that each bad prime in $\mathcal{B}_E$ contributes at most $\nu_v$ to $N_E^{(1)}(\mathcal{D}, \mathbf{t})$ even if several coordinates hit $\{0, 1, \infty\}$, while every good contact prime of coordinate $t_j$ is subtracted in $N_g(t_j)$, equations~\eqref{eq:bad-primes}, \eqref{eq:dE-bound}, and~\eqref{eq:gap-quad} yield
+\[
+\begin{aligned}
+\frac{m a M}{4}
+&\;\le\; \sum_{j=1}^m \left(\frac{h(t_j)}{2} - N_g(t_j)\right)
+\;\le\; d(E) + N_E^{(1)}(\mathcal{D}, \mathbf{t}) - \sum_{j=1}^m N_g(t_j) + C_{\mathrm{V}, 0} \\
+&\;\le\; d(E) + \sum_{v \in \mathcal{B}_E} \nu_v + C_{\mathrm{V}, 0}
+\;\le\; (C_* + J) M + C_{\mathrm{V}, 0}.
+\end{aligned}
+\]
+Since $m a / 4 > C_* + J + 1$, this forces $M \le C_{\mathrm{V}, 0}$.
+
+Now set $H_0 := (C + 1)\max(2 A_d, C_{\mathrm{V}, 0})$ and $V := 2^D 3^{D H_0}$. Either $\#T \le k + s + 3 + \lceil \Delta / \rho \rceil$, or every point of $T$ has ordinary height at most $H_0$ in minimizing coordinates. For any finite affine coordinate of degree $r \le D$, its primitive integral minimal polynomial has Mahler measure $\exp(r h(P))$~\cite{HS00}, so every coefficient has absolute value at most $2^r \exp(r h(P)) \le V$. Padding with zeros gives at most $(2V + 1)^{D+1}$ coefficient vectors, each contributing at most $D$ roots. Including $\infty$,
+\[
+B_{\mathrm{eff}}(d, D) \;:=\; \max\Bigl\{k + s + 3 + \lceil \Delta / \rho \rceil,\; 1 + D(2V + 1)^{D+1}\Bigr\}
+\]
+is effectively computable solely from $(d, D)$ and bounds $\#T$. Since preperiodic points have canonical height zero, $\#\operatorname{PrePer}(f, \mathbb{P}^1(K)) \le B_{\mathrm{eff}}(d, D)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:dl} and bounded-degree unions}\label{sec:dl-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dl}(1)]
+Return to an arbitrary model of $f$ over $K$, and write $B := B_{\mathrm{eff}}(d, D)$. If $P \in \mathbb{P}^1(K)$ is wandering, then $P, f(P), \dots, f^{\circ B}(P)$ are pairwise distinct, so Theorem~\ref{thm:ms} forces $\widehat{h}_f(f^{\circ j}(P)) > c_d M(f, K)$ for some $0 \le j \le B$. Since $\widehat{h}_f(f^{\circ j}(P)) = d^j \widehat{h}_f(P)$, we obtain
+\begin{equation}\label{eq:dl-gap}
+\widehat{h}_f(P) \;>\; \kappa_{\mathrm{eff}}(d, D)\, M(f, K), \qquad \kappa_{\mathrm{eff}}(d, D) \;:=\; c_d\, d^{-B}.
+\end{equation}
+For any fixed projective moduli height $h_{\mathcal{M}_d}$ on $\mathcal{M}_d$, Proposition~\ref{prop:moduli} and~\eqref{eq:min-res} (using $[K : \mathbb{Q}] \le D$) yield
+\[
+\widehat{h}_f(P) \;>\; \kappa_{\mathrm{eff}}(d, D)\, M(f, K) \;\ge\; \kappa'_{\mathrm{eff}}(d, D, h_{\mathcal{M}_d})\,\max\bigl(1,\, h_{\mathcal{M}_d}(\langle f \rangle),\, \log \mathrm{N}_{K/\mathbb{Q}}\mathfrak{R}_{f/K}\bigr),
+\]
+with $\kappa'_{\mathrm{eff}}(d, D, h_{\mathcal{M}_d}) := \kappa_{\mathrm{eff}}(d, D)/\max(C_{\mathrm{mod}}, D J) > 0$.
+\end{proof}
+
+\begin{corollary}[Bounded-degree union small points; proves Theorem~\ref{thm:dl}(2)]\label{cor:union}
+Fix $e \ge 1$ and put $B_e := B_{\mathrm{eff}}(d, e D)$ and $\kappa_e := c_d d^{-B_e}$. Over the union of extensions of $K$ of degree at most $e$, there are at most $\sum_{i=1}^{B_e}\sum_{j=0}^{i-1}(d^i + d^j)$ distinct points $P \in \mathbb{P}^1(\overline{K})$ with $[K(P) : K] \le e$ and $\widehat{h}_f(P) \le \kappa_e M(f, K(P))$, and every qualifying point is preperiodic. The same count holds with $\kappa_e$ or with $\kappa_e$ times the infimum of $1 + h_{\mathrm{coeff}}$ over geometric conjugates.
+\end{corollary}
+
+\begin{proof}
+Applying~\eqref{eq:dl-gap} over $K(P)$ shows every qualifying point is preperiodic; its orbit lies in $\mathbb{P}^1(K(P))$ and has size at most $B_e$. Hence $f^{\circ i}(P) = f^{\circ j}(P)$ for some $0 \le j < i \le B_e$. The exterior product of homogeneous lifts of $f^{\circ i}$ and $f^{\circ j}$ is a nonzero binary form of degree $d^i + d^j$ (since $d^i > d^j$). Summing root counts completes the proof.
+\end{proof}
+
+\begin{remark}[Sharpness of $M(f, K(P))$ across extensions]\label{rem:pz3}
+Replacing $M(f, K(P))$ by $M(f, K)$ in Corollary~\ref{cor:union} is false. For rational primes $p$, put $f_p(z) = p z^3$. Any $\mathbb{Q}$-conjugacy preserves the unordered pair $\{0, \infty\}$ of totally ramified fixed points, hence has the form $a z$ or $a / z$, changing the coefficient to $p / a^2$ or $1 / (p a^2)$; thus different primes give distinct $\mathbb{Q}$-conjugacy classes, so $M(f_p, \mathbb{Q}) \to \infty$ by Northcott's theorem. Yet conjugating over $\mathbb{Q}(\sqrt{p})$ by $z \mapsto \sqrt{p}\, z$ gives $z^3$, so $\widehat{h}_{f_p}(b/\sqrt{p}) = \log b$ for every positive integer $b$. Thus no fixed positive multiple of $M(f_p, \mathbb{Q})$ can uniformly bound quadratic small points.
+\end{remark}
+
+\subsection{The duplication map and elliptic curves}\label{sec:lattes}
+
+Hindry and Silverman~\cite{HS88} proved Lang's minimal-discriminant lower bound for elliptic curves of bounded Szpiro ratio; specializing Theorems~\ref{thm:ms} and~\ref{thm:dl}(1) to duplication Latt\`es maps yields it uniformly over all number fields of degree at most $D$ (and, as with any uniform preperiodic bound at $d = 4$, recovers a uniform torsion bound in the spirit of~\cite{Mer96}).
+
+\begin{corollary}[Minimal-discriminant Lang--Silverman and uniform torsion via Latt\`es maps; proves Theorem~\ref{thm:dl}(3)]\label{cor:lattes}
+For any elliptic curve $E / K$ with $[K : \mathbb{Q}] \le D$, we have $\#E(K)_{\mathrm{tors}} \le 2 B_{\mathrm{eff}}(4, D)$, and there exists an effectively computable $\kappa_{\mathrm{eff}}^{\mathrm{ell}}(D) > 0$ such that every non-torsion $P \in E(K)$ satisfies
+\[
+\widehat{h}_E(P) \;\ge\; \kappa_{\mathrm{eff}}^{\mathrm{ell}}(D)\,\max\bigl(1,\, h(j(E)),\, \log\mathrm{N}_{K/\mathbb{Q}}\mathfrak{D}_{E/K}\bigr),
+\]
+where $\mathfrak{D}_{E/K}$ is the minimal discriminant ideal and $\widehat{h}_E$ is the N\'eron--Tate height for the divisor $(O)$.
+\end{corollary}
+
+\begin{proof}
+Choose a short Weierstrass equation $y^2 = x^3 + A x + B$ over $K$ with $x(O) = \infty$. Duplication descends via $x$ to the degree-$4$ Latt\`es map
+\[
+f(z) \;=\; \frac{z^4 - 2 A z^2 - 8 B z + A^2}{4(z^3 + A z + B)},
+\]
+for which $f(x(Q)) = x(2Q)$ (at any root $e_i$ of $z^3 + A z + B$, the numerator equals $(3 e_i^2 + A)^2 \neq 0$) and $\widehat{h}_f(x(Q)) = 2\widehat{h}_E(Q)$. A finite orbit under $f$ corresponds exactly to torsion on $E$, and $x$ is at most $2$-to-$1$, so Theorem~\ref{thm:ms} yields $\#E(K)_{\mathrm{tors}} \le 2 B_{\mathrm{eff}}(4, D)$.
+
+Put $M := M(f, K)$ and $u := \widehat{h}_E(P) > 0$. By~\eqref{eq:dl-gap}, $M < 2 u / \kappa_{\mathrm{eff}}(4, D)$. For a minimizing projectivity $\gamma$, the four preperiodic points $\gamma(\infty), \gamma(e_1), \gamma(e_2), \gamma(e_3)$ have height at most $C(4) M$ by~\eqref{eq:height-comp}. Setting $\delta := e_2 - e_1$ and $\lambda := (e_3 - e_1)/\delta$, conjugacy invariance of~\eqref{eq:cross-ratio} and~\eqref{eq:cr-height} give $h(\lambda) \le 4 C(4) M + 2\log 2$, whence $j(E) = 256(1 - \lambda + \lambda^2)^3 / (\lambda^2(1 - \lambda)^2)$ satisfies $h(j(E)) \ll_D u$ effectively (requiring no degree bound on the cubic splitting field).
+
+To capture $K$-twists in the minimal discriminant, choose $Q \in \{P, 2P\}$ with $x(Q) \neq 0$ (if $x(P) = x(2P) = 0$ then $P$ is torsion); also $y(Q) \neq 0$. Setting $t := (x(Q) - e_1)/\delta$ and using $\widehat{h}_f(x(Q)) \le 8u$, the same cross-ratio bound yields $h(t) \le 4 C(4) M + 8u + 2\log 2$. Put $b_i := e_i / \delta$; the relations $b_1 + b_2 + b_3 = 0$, $b_2 - b_1 = 1$, $b_3 - b_1 = \lambda$ give $b_1 = -(1 + \lambda)/3$, so
+\[
+X \;:=\; \frac{x(Q)}{\delta} \;=\; t + b_1, \qquad Y \;:=\; \frac{y(Q)^2}{\delta^3} \;=\; t(t - 1)(t - \lambda), \qquad \frac{A}{\delta^2} \;=\; \sum_{i < j} b_i b_j, \qquad \frac{B}{\delta^3} \;=\; -b_1 b_2 b_3.
+\]
+Crucially, $v_0 := y(Q)/x(Q)$ lies in $K^\times$ and satisfies $v_0^2 = \delta Y / X^2$. The $K$-isomorphism $x = v_0^2 x'$, $y = v_0^3 y'$ yields a model over $K$ with coefficients
+\[
+A' \;=\; \frac{A}{\delta^2}\frac{X^4}{Y^2}, \qquad B' \;=\; \frac{B}{\delta^3}\frac{X^6}{Y^3},
+\]
+whence $h(1 : A' : B') \ll 1 + h(t) + h(\lambda) \ll_D u$ effectively (staying strictly over $K$ so twists are never erased). Finally, put $\Delta' := -16(4(A')^3 + 27(B')^2)$. At each finite place $v$ of $K$, setting $n_v := \max(0, -\operatorname{ord}_v A', -\operatorname{ord}_v B')$ and rescaling by $(\pi_v^{4 n_v}, \pi_v^{6 n_v})$ yields a $v$-integral model of discriminant exponent $\operatorname{ord}_v \Delta' + 12 n_v$. Summing with weights $\nu_v$ gives
+\[
+\frac{\log\mathrm{N}_{K/\mathbb{Q}}\mathfrak{D}_{E/K}}{[K : \mathbb{Q}]} \;\le\; h(\Delta') + 12\, h(1 : A' : B') \;\ll_D\; u,
+\]
+using the product formula for $h(\Delta')$. Together with $[K : \mathbb{Q}] \le D$ and $1 \le M \ll_D u$, this completes the proof.
+\end{proof}
+
+
+\section{Higher-dimensional split, skew-product, and triangular uniformity}\label{sec:higher-dim}
+
+In this section we deduce Theorem~\ref{thm:higher} from Theorems~\ref{thm:ms} and~\ref{thm:dl}, establishing effective uniform preperiodic bounds over number fields of degree at most $D$ for split rational endomorphisms of $(\mathbb{P}^1)^N$, non-degenerate triangular rational skew products on $(\mathbb{P}^1)^N$, and triangular polynomial endomorphisms of $\mathbb{A}^N$ and $\mathbb{P}^N$. Throughout this section, $K$ is a number field with $[K : \mathbb{Q}] \le D$, and $B_{\mathrm{eff}}(d, D)$ and $\kappa_{\mathrm{eff}}(d, D) > 0$ are the constants of Theorems~\ref{thm:ms} and~\ref{thm:dl}.
+
+\subsection{Split rational endomorphisms of \texorpdfstring{$(\mathbb{P}^1)^N$}{(P1)N}}
+
+The qualitative case of equal degrees, together with its twisted forms, is already treated in~\cite[Appendix]{Ter26}; Proposition~\ref{prop:split} records the effective arbitrary-degree statement and factorwise Dynamical Lang bound.
+
+\begin{proposition}[Split rational maps and factorwise Dynamical Lang]\label{prop:split}
+Let $N \ge 1$ and let $f_1, \dots, f_N : \mathbb{P}^1_K \to \mathbb{P}^1_K$ have degrees $d_1, \dots, d_N \ge 2$. Put $\Phi := (f_1, \dots, f_N) : (\mathbb{P}^1)^N_K \to (\mathbb{P}^1)^N_K$ and $\widehat{h}_\Phi(P) := \sum_{i=1}^N \widehat{h}_{f_i}(P_i)$.
+\begin{enumerate}
+\item $\#\operatorname{PrePer}(\Phi, (\mathbb{P}^1)^N(K)) \le \prod_{i=1}^N B_{\mathrm{eff}}(d_i, D)$.
+\item For every wandering point $P = (P_1, \dots, P_N) \in (\mathbb{P}^1)^N(K)$ of $\Phi$,
+\[
+\widehat{h}_\Phi(P) \;>\; \max_{\substack{1 \le i \le N \\ P_i \notin \operatorname{PrePer}(f_i)}} \kappa_{\mathrm{eff}}(d_i, D)\, M(f_i, K),
+\]
+and when every coordinate $P_i$ wanders, $\widehat{h}_\Phi(P) > \sum_{i=1}^N \kappa_{\mathrm{eff}}(d_i, D)\, M(f_i, K)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\Phi^{\circ n}(P) = (f_1^{\circ n}(P_1), \dots, f_N^{\circ n}(P_N))$, the forward orbit of $P$ is finite if and only if every coordinate orbit is finite (if $P_i$ enters a cycle of period $k_i$ after tail $j_i$, then $\Phi^{\circ n}(P)$ enters a cycle of period dividing $\operatorname{lcm}(k_1, \dots, k_N)$ after tail $\max_i j_i$). Thus $\operatorname{PrePer}(\Phi, (\mathbb{P}^1)^N(K)) = \prod_{i=1}^N \operatorname{PrePer}(f_i, \mathbb{P}^1(K))$, and Theorem~\ref{thm:ms} gives (1). For (2), at least one coordinate $P_i$ is wandering, every $\widehat{h}_{f_j}(P_j)$ is nonnegative, and Theorem~\ref{thm:dl}(1) lower-bounds each wandering coordinate.
+\end{proof}
+
+\begin{remark}[Sharpness of the factorwise hypothesis]\label{rem:split-sharp}
+Without requiring all coordinates to wander, $\widehat{h}_\Phi(P)$ cannot be bounded below by a positive multiple of $\max_i M(f_i, K)$: for $f_1(z) = z^2 + c$ ($c \in K$ with $h(c) \to \infty$) and $f_2(z) = z^2$, the point $P = (\infty, 2)$ wanders for $\Phi = (f_1, f_2)$ with $\widehat{h}_\Phi(P) = \log 2$, whereas $M(z^2 + c, K) \to \infty$ (distinct $c \neq 0$ give distinct conjugacy classes since $\infty$ is the unique totally invariant fixed point; quantitatively, $h(c) \ll M(z^2 + c, K)$ by Proposition~\ref{prop:monic}).
+\end{remark}
+
+\subsection{Globally regular skew rigidity and non-degenerate rational skew products}
+
+\begin{proposition}[Globally regular positive-degree skew products split]\label{prop:skew-rigid}
+Let $\Phi : \mathbb{P}^1_{\overline{K}} \times \mathbb{P}^1_{\overline{K}} \to \mathbb{P}^1_{\overline{K}} \times \mathbb{P}^1_{\overline{K}}$ be a globally regular morphism of skew-product form $\Phi(x, y) = (f(x), g(x, y))$ such that every fiber map $g_x : y \mapsto g(x, y)$ has constant degree $e \ge 1$. Then $g(x, y)$ is independent of $x$, so $\Phi$ is split.
+\end{proposition}
+
+\begin{proof}
+Represent the second component by bihomogeneous forms $(G_0, G_1)$ of bidegree $(a, e)$ ($a \ge 0$) with no common zero on $\mathbb{P}^1_{\overline{K}} \times \mathbb{P}^1_{\overline{K}}$. The Sylvester resultant $R(X_0, X_1) := \operatorname{Res}_Y(G_0, G_1)$ is homogeneous of degree $2ea$ in $(X_0, X_1)$ and vanishes nowhere on $\mathbb{P}^1_{\overline{K}}$ by global regularity, forcing $2ea = 0$ and hence $a = 0$. Equivalently, $\mathbb{P}^1_{\overline{K}} \to \mathrm{Rat}_e$ maps a proper connected curve into an affine variety and is constant.
+\end{proof}
+
+Non-split dominant triangular rational skew products of positive generic fiber degrees on $(\mathbb{P}^1)^N$ (by contrast with regular nondominant maps such as $(x^2, x)$) therefore have nonempty indeterminacy locus.
+
+\begin{definition}[Non-degenerate preperiodic locus]\label{def:nd-skew}
+Let $N \ge 1$ and let $\Phi = (f_1, \dots, f_N) : (\mathbb{P}^1)^N_K \dashrightarrow (\mathbb{P}^1)^N_K$ be a dominant triangular rational map, with $\deg f_1 = d_1 \ge 2$ and each $f_i(x_1, \dots, x_i) \in K(x_1, \dots, x_{i-1})(x_i)$ ($2 \le i \le N$) of positive generic degree at most $d_i$ in $x_i$ ($d_i \ge 2$). Write $\Phi_i := (f_1, \dots, f_i)$ and $\pi_i : (\mathbb{P}^1)^N \to (\mathbb{P}^1)^i$ for projection onto the first $i$ coordinates. A point $P \in (\mathbb{P}^1)^N(K)$ belongs to $\operatorname{PrePer}^{\mathrm{nd}}(\Phi, (\mathbb{P}^1)^N(K))$ if:
+\begin{enumerate}
+\item Every forward iterate $\Phi^{\circ n}(P)$ ($n \ge 0$) lies outside the indeterminacy locus of $\Phi$ (so $\Phi^{\circ n}(P) \in (\mathbb{P}^1)^N(K)$ is well-defined) and $\{\Phi^{\circ n}(P) : n \ge 0\}$ is finite.
+\item For every $2 \le i \le N$ and every $n \ge 0$, $f_i$ is regular at the generic point of the fiber $\{\pi_{i-1}(\Phi^{\circ n}(P))\} \times \mathbb{P}^1$, and the specialized fiber map $g_{i, n}(y) := f_i(\pi_{i-1}(\Phi^{\circ n}(P)), y)$ is nonconstant of degree $e_{i, n} \in \{1, \dots, d_i\}$.
+\item For every $2 \le i \le N$, letting $j_{i-1} \ge 0$ and $k_{i-1} \ge 1$ be the tail length and eventual period of $\pi_{i-1}(P)$ under $\Phi_{i-1}$, the cyclic fiber return map $R_{i, P} := g_{i, j_{i-1} + k_{i-1} - 1} \circ \cdots \circ g_{i, j_{i-1}}$ either has degree $\prod_{m=0}^{k_{i-1}-1} e_{i, j_{i-1}+m} \ge 2$, or has degree $1$ and infinite order in $\mathrm{PGL}_2(K)$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Infinite-order M\"obius transformations]\label{lem:mobius}
+Every automorphism $\mu \in \mathrm{PGL}_2(K)$ of infinite order satisfies $\#\operatorname{PrePer}(\mu, \mathbb{P}^1(\overline{K})) \le 2$.
+\end{lemma}
+
+\begin{proof}
+Since $\mu$ is bijective, every preperiodic point is periodic. Over $\overline{K}$, $\mu$ is conjugate to $z \mapsto \lambda z$ ($\lambda$ not a root of unity, giving exactly $\{0, \infty\}$) or to $z \mapsto z + 1$ (since $\operatorname{char} K = 0$, giving only $\{\infty\}$).
+\end{proof}
+
+\begin{theorem}[Non-degenerate triangular rational skew products]\label{thm:skew}
+Working in the setting of Definition~\ref{def:nd-skew}, set $B_1^{\mathrm{skew}}(d_1; D) := B_{\mathrm{eff}}(d_1, D)$ and recursively, for $2 \le i \le N$,
+\[
+B_i^{\mathrm{skew}}(d_1, \dots, d_i; D) \;:=\; B_{i-1}^{\mathrm{skew}} \cdot d_i^{\,B_{i-1}^{\mathrm{skew}} - 1} \cdot \max\!\Bigl(2,\; \max_{2 \le m \le d_i^{\,B_{i-1}^{\mathrm{skew}}}} B_{\mathrm{eff}}(m, D)\Bigr),
+\]
+where $B_{i-1}^{\mathrm{skew}} := B_{i-1}^{\mathrm{skew}}(d_1, \dots, d_{i-1}; D)$. Then $\#\operatorname{PrePer}^{\mathrm{nd}}(\Phi, (\mathbb{P}^1)^N(K)) \le B_N^{\mathrm{skew}}(d_1, \dots, d_N; D)$.
+\end{theorem}
+
+\begin{proof}
+We induct on $N \ge 1$; the base case $N = 1$ is Theorem~\ref{thm:ms}. Assuming the bound $B_{N-1} := B_{N-1}^{\mathrm{skew}}(d_1, \dots, d_{N-1}; D)$ for $N - 1$, let $P = (b, y) \in \operatorname{PrePer}^{\mathrm{nd}}(\Phi, (\mathbb{P}^1)^N(K))$ with $b = \pi_{N-1}(P)$. Since $\Phi$ is triangular, $\Phi_{N-1}$ is independent of $x_N$, so $\operatorname{Ind}(\Phi_{N-1}) \times \mathbb{P}^1 \subseteq \operatorname{Ind}(\Phi)$ and $\pi_{N-1} \circ \Phi^{\circ n} = \Phi_{N-1}^{\circ n} \circ \pi_{N-1}$; hence $b \in \operatorname{PrePer}^{\mathrm{nd}}(\Phi_{N-1}, (\mathbb{P}^1)^{N-1}(K))$, giving at most $B_{N-1}$ choices for $b$. Shifting $b$ to any iterate $\Phi_{N-1}^{\circ m}(b)$ keeps its orbit inside that of $b$ and cyclically rotates each periodic return composition $R_{i, b}$ (preserving both $\deg(R_{i, b})$ and conjugacy class in $\mathrm{PGL}_2(K)$ when $\deg = 1$), so every iterate of $b$ lies in $\operatorname{PrePer}^{\mathrm{nd}}(\Phi_{N-1}, (\mathbb{P}^1)^{N-1}(K))$. Thus the tail length $j \ge 0$ and period $k \ge 1$ of $b$ satisfy $j + k \le B_{N-1}$, whence $j \le B_{N-1} - 1$ and $k \le B_{N-1}$.
+
+Fix such a base point $b$, and put $T_b := g_{N, j-1} \circ \cdots \circ g_{N, 0}$ (with $T_b = \mathrm{id}$ if $j = 0$) and $R_b := g_{N, j+k-1} \circ \cdots \circ g_{N, j}$. By Definition~\ref{def:nd-skew}(2), $1 \le \deg(T_b) \le d_N^{\,B_{N-1}-1}$ and $1 \le \deg(R_b) \le d_N^{\,B_{N-1}}$. For any qualifying $(b, y)$, the $N$-th coordinate of $\Phi^{\circ(j + m k)}(b, y)$ equals $R_b^{\circ m}(T_b(y))$, forcing $T_b(y) \in \operatorname{PrePer}(R_b, \mathbb{P}^1(K))$. By Definition~\ref{def:nd-skew}(3), Theorem~\ref{thm:ms} (if $\deg R_b \ge 2$) or Lemma~\ref{lem:mobius} (if $\deg R_b = 1$) bounds $\#\operatorname{PrePer}(R_b, \mathbb{P}^1(K))$ by $\max(2, \max_{2 \le m \le d_N^{B_{N-1}}} B_{\mathrm{eff}}(m, D))$. Since each value has at most $\deg(T_b) \le d_N^{B_{N-1}-1}$ preimages under $T_b$, multiplying by $B_{N-1}$ yields $B_N^{\mathrm{skew}}$.
+\end{proof}
+
+\begin{remark}[Sharpness of Definition~\ref{def:nd-skew}(2)--(3)]\label{rem:skew-sharp}
+Already on $\mathbb{P}^1 \times \mathbb{P}^1$: (1) $\Phi(x, y) = (x^2, (x + 1) y^2)$ satisfies (3) over $x = 1$ ($y \mapsto 2 y^2$) yet violates (2) at $x = -1$, collapsing $(-1, y)$ for all finite $y$ to $(1, 0)$; (2) $\Phi(x, y) = (x^2, y + x y^2)$ restricts to the identity over $x = 0$, violating (3) and fixing every $(0, y)$.
+\end{remark}
+
+\subsection{Triangular polynomial morphisms of \texorpdfstring{$\mathbb{A}^N$}{AN} and \texorpdfstring{$\mathbb{P}^N$}{PN}}
+
+\noindent
+\emph{Note on prior work.} The appendix of~\cite{Ter26} already gives the qualitative invariant-flag reduction for triangular endomorphisms of $\mathbb{P}^N$, including the affine induction over periodic fibers; Theorem~\ref{thm:tri} makes these bounds effective via Theorem~\ref{thm:ms}, while Proposition~\ref{prop:skew-rigid} and Theorem~\ref{thm:skew} above treat genuine non-degenerate rational skew products on $(\mathbb{P}^1)^N$.
+
+\begin{theorem}[Triangular polynomial endomorphisms]\label{thm:tri}
+\begin{enumerate}
+\item Let $\Phi = (F_1, \dots, F_N) : \mathbb{A}^N_K \to \mathbb{A}^N_K$ be a polynomial endomorphism where each $F_i \in K[X_1, \dots, X_i]$ has degree $d_i \ge 2$ in $X_i$ with constant nonzero leading coefficient $a_i \in K^\times$. Put $B_1^{\mathrm{aff}}(d_1; D) := B_{\mathrm{eff}}(d_1, D)$ and $B_i^{\mathrm{aff}}(d_1, \dots, d_i; D) := B_{i-1}^{\mathrm{aff}} \cdot d_i^{\,B_{i-1}^{\mathrm{aff}} - 1} \cdot \max_{1 \le k \le B_{i-1}^{\mathrm{aff}}} B_{\mathrm{eff}}(d_i^k, D)$. Then $\#\operatorname{PrePer}(\Phi, \mathbb{A}^N(K)) \le B_N^{\mathrm{aff}}(d_1, \dots, d_N; D)$.
+\item Let $d \ge 2$ and let $\widetilde{\Phi}([X_0 : \dots : X_N]) = [a_0 X_0^d : \widetilde{F}_1(X_0, X_1) : \dots : \widetilde{F}_N(X_0, \dots, X_N)]$ where $a_0 \in K^\times$ and each $\widetilde{F}_i \in K[X_0, \dots, X_i]$ is homogeneous of total degree $d$ with nonzero coefficient $a_i \in K^\times$ of $X_i^d$. Then $\widetilde{\Phi}$ is a globally regular degree-$d$ endomorphism of $\mathbb{P}^N_K$ satisfying $\#\operatorname{PrePer}(\widetilde{\Phi}, \mathbb{P}^N(K)) \le 1 + \sum_{m=1}^N B_m^{\mathrm{aff}}(d, \dots, d; D)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), every specialized fiber polynomial $y \mapsto F_i(p_1, \dots, p_{i-1}, y)$ has exact leading term $a_i y^{d_i}$ ($a_i \neq 0$), so every cyclic return composition of period $k$ has exact degree $d_i^k \ge 2$, and the induction of Theorem~\ref{thm:skew} applies with no additional fiber restrictions across $\mathbb{A}^N(K)$.
+
+For (2), if $\widetilde{\Phi}(X_0, \dots, X_N) = 0$ for some nonzero tuple, let $r$ be the least index with $X_r \neq 0$; then coordinate $r$ equals $a_r X_r^d \neq 0$, contradiction, so $\widetilde{\Phi}$ is globally regular. Partition $\mathbb{P}^N$ into the $N + 1$ disjoint locally closed strata $U_r := \{X_0 = \dots = X_{r-1} = 0,\; X_r \neq 0\} \cong \mathbb{A}^{N-r}$ ($0 \le r \le N$). By homogeneity, $\widetilde{\Phi}(U_r) \subseteq U_r$. In affine coordinates $u_s := X_{r+s}/X_r$ on $U_r$ ($0 \le r \le N - 1$), the restriction $\widetilde{\Phi}|_{U_r}$ has $s$-th coordinate $a_r^{-1}\widetilde{F}_{r+s}(0, \dots, 0, 1, u_1, \dots, u_s)$, which satisfies (1) with constant leading coefficient $a_{r+s}/a_r \in K^\times$ in $u_s$. The stratum $U_N = \{[0 : \dots : 0 : 1]\}$ is a single fixed point. Summing part (1) over $0 \le r \le N - 1$ plus $1$ yields (2).
+\end{proof}
+
+Propositions~\ref{prop:split} and~\ref{prop:skew-rigid} and Theorems~\ref{thm:skew} and~\ref{thm:tri} establish Theorem~\ref{thm:higher}.
+
+\section{Optimal linear-in-rank multiplicative coset hits along orbits}\label{sec:cosets}
+
+We now prove Theorem~\ref{thm:cosets}, bounding $\#\{y \in \mathcal{O}_f(x) : R(y) \in \alpha \Gamma\}$ by $C_{\mathrm{eff}}(d, t, D)(1 + r)$ for every degree-$d$ rational map $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$, every $x \in \mathbb{P}^1(K)$, every nonconstant $R \in K(z)$ of degree $t \ge 1$ having a nonexceptional zero or pole, and every rank-$r$ multiplicative subgroup $\Gamma \subset \overline{\mathbb{Q}}^\times$ (allowing arbitrary torsion). For $S$-units ($\operatorname{rank} \mathcal{O}_{K, S}^\times = |S| - 1$ by Dirichlet's theorem), this immediately gives $\#\{y \in \mathcal{O}_f(x) : R(y) \in \mathcal{O}_{K, S}^\times\} \le C_{\mathrm{eff}}(d, t, D)\, |S|$ at fixed $D$ with zero bad-reduction restrictions (resolving~\cite[Conjecture~1.2]{KLS15} for all non-excluded rational maps---upgrading the qualitative Bombieri--Lang reduction of~\cite[Theorem~1.10 and Remark~1.11]{KLS15} to effective linear bounds at fixed $D$, and contrasting with the bad-place-dependent polynomial bound~\cite[Theorem~1.3]{Yap26}).
+
+\begin{remark}[Sharpness of linear rank order and nonexceptionality]\label{rem:coset-sharp}
+Linear rank growth $O_{d, t, D}(1 + r)$ cannot be improved to $o(r)$: for instance, with $f(z) = z^d$, $x = 2$, and $R(z) = (z - 1)^t$, any $r$ distinct nonzero orbit values $R(f^{\circ n_1}(x)), \dots, R(f^{\circ n_r}(x))$ lie in a multiplicative subgroup $\Gamma \subset \mathbb{Q}^\times$ of exact rank $r$ (generated by those values together with additional rational primes if needed), giving at least $r$ distinct hits. Nonexceptionality is equally sharp: for $R(z) = z$ and $f(z) = z^d$, both $0$ and $\infty$ are exceptional, and the entire orbit $\{2^{d^n}\}$ lies in the rank-$1$ group $\langle 2 \rangle$.
+\end{remark}
+
+\subsection{Normalization, avoiding infinity, and height control}
+
+If $x \in \operatorname{PrePer}(f, \mathbb{P}^1(K))$, then $\#\mathcal{O}_f(x) \le B_{\mathrm{eff}}(d, D)$ by Theorem~\ref{thm:ms}. Assume henceforth that $x$ is wandering, so the iterates $f^{\circ n}(x)$ are pairwise distinct and $u := \widehat{h}_f(x) > 0$.
+
+Choose $\gamma_0 \in \mathrm{PGL}_2(K)$ achieving $1 + h_{\mathrm{coeff}}(\gamma_0 f \gamma_0^{-1}) = M(f, K) =: M$, and replace $(f, x, R)$ by $(\gamma_0 f \gamma_0^{-1}, \gamma_0(x), R \circ \gamma_0^{-1})$. Since $R$ has at most $2t$ zeros and poles in $\mathbb{P}^1(\overline{K})$, some integer $m_0 \in \{0, 1, \dots, 2t\}$ is neither a zero nor a pole of $R$. Apply $\tau(z) := (z - m_0)^{-1} \in \mathrm{PGL}_2(\mathbb{Q})$, replacing $(f, x, R)$ by $(f_1, x_1, R_1) := (\tau f \tau^{-1}, \tau(x), R \circ \tau^{-1})$. If $F = (F_0, F_1)$ lifts $f$ with one coefficient $1$ and $h(F) = M - 1$, then $f_1$ is lifted by
+\[
+F^{(1)}(X, Y) \;:=\; \bigl(F_1(m_0 X + Y,\, X),\; F_0(m_0 X + Y,\, X) - m_0 F_1(m_0 X + Y,\, X)\bigr).
+\]
+Binomial expansion gives integer weights of total archimedean norm at most $(d + 1)(2t + 1)^{d+1} 2^d$; rescaling one nonzero coefficient of $F^{(1)}$ to $1$ yields an effective constant $C_{\mathrm{sh}}(d, t) \ge 1$ with $1 + h_{\mathrm{coeff}}(f_1) = 1 + h(F^{(1)}) \le C_{\mathrm{sh}}(d, t) M$.
+
+By Theorem~\ref{thm:dl}(1), $u > \kappa_{\mathrm{eff}}(d, D) M$. Combining with Proposition~\ref{prop:height-comp} for $f_1$, writing $y_n := f_1^{\circ n}(x_1)$ and $U_n := d^n u = \widehat{h}_{f_1}(y_n)$, we obtain an effective constant $A = A(d, t, D) \ge 2$ such that
+\begin{equation}\label{eq:coset-height}
+1 + h_{\mathrm{coeff}}(f_1) \;\le\; A u, \qquad 1 + h(y_n) \;\le\; A U_n \quad \text{for all } n \ge 0.
+\end{equation}
+At most one index has $y_n = \infty$; discarding it accounts for $+1$ in the final count, so all remaining qualifying hits lie in $K$.
+
+Since $\infty$ is neither a zero nor a pole of $R_1$ and $\deg R_1 = t \ge 1$, write $R_1(z) = c_0 Q(z)$ ($c_0 \in K^\times$) with distinct finite zeros and poles $\beta_1, \dots, \beta_q \in \overline{K}$ ($2 \le q \le 2t$) and nonzero integer multiplicities $m_1, \dots, m_q$ satisfying
+\begin{equation}\label{eq:Q-factor}
+Q(z) \;:=\; \prod_{a=1}^q (z - \beta_a)^{m_a}, \qquad \sum_{a=1}^q m_a \;=\; 0, \qquad \sum_{a=1}^q |m_a| \;=\; 2t.
+\end{equation}
+Putting $\alpha' := \alpha c_0^{-1}$, a finite hit $y_n$ satisfies $R_1(y_n) \in \alpha \Gamma$ if and only if $y_n \notin \{\beta_1, \dots, \beta_q\}$ and $Q(y_n) \in \alpha' \Gamma$. Define the subfield $K_0 := \mathbb{Q}(\text{normalized coeffs of } F^{(1)},\; x_1 \text{ if finite},\; \beta_1, \dots, \beta_q) \subseteq K(\beta_1, \dots, \beta_q)$, so $[K_0 : \mathbb{Q}] \le D_1 := D(t!)^2$, $y_n \in \mathbb{P}^1(K_0)$, and $Q(y_n) \in K_0^\times$. Set $B := \max_{1 \le a \le q} h(\beta_a)$ and $\Gamma' := \langle \alpha', \Gamma \rangle$, which has $\dim_{\mathbb{Q}}(\Gamma' \otimes_{\mathbb{Z}} \mathbb{Q}) \le r + 1$.
+
+\subsection{Early hits via local proximity matrices and probabilistic sparsification}
+
+\begin{proposition}[Early-hit bound]\label{prop:early}
+Put $p := 1/(4t)$ and $\delta := p / (10^4 t) = 1/(4 \cdot 10^4 t^2)$. The number $k$ of qualifying finite indices $n \ge 0$ with $U_n \le \delta B / (2 A)$ satisfies $k \le \max(10^4 t^2,\, 32 t(r + 2))$.
+\end{proposition}
+
+\begin{proof}
+Assume $k \ge 10^4 t^2$, and label the qualifying finite points $z_1 = y_{n_1}, \dots, z_k = y_{n_k}$ ($n_1 < \dots < n_k$). By~\eqref{eq:coset-height}, $1 \le A U_{n_1} \le \delta B / 2$, so $B \ge 2/\delta \ge 4$, and the geometric series gives
+\begin{equation}\label{eq:early-sum}
+\sum_{i=1}^k \bigl(1 + h(z_i)\bigr) \;\le\; A \sum_{i=1}^k U_{n_i} \;\le\; 2 A\, U_{n_k} \;\le\; \delta B.
+\end{equation}
+Form the matrix $W = (W_{v, i})$ with rows $v \in M_{K_0}$ and columns $i \in \{1, \dots, k\}$ via the affine proximity of Lemma~\ref{lem:prox} (Appendix~\ref{app:prox}):
+\[
+W_{v, i} \;:=\; \sum_{a=1}^q m_a w_v P_v(z_i, \beta_a) \;=\; -w_v \log|Q(z_i)|_v + \sum_{a=1}^q m_a w_v \log^+|\beta_a|_v,
+\]
+where the $\log^+|z_i|_v$ and $\mathbf{1}_{v \mid \infty}\log 2$ terms cancel identically by $\sum_a m_a = 0$ in~\eqref{eq:Q-factor}. Because $Q(z_i) \in K_0^\times \cap \Gamma'$, the homomorphism $\gamma \mapsto (-w_v \log|\gamma|_v)_v$ maps $K_0^\times \cap \Gamma'$ into a real space of dimension at most $r + 1$; adding one column-independent vector gives
+\begin{equation}\label{eq:rank-W}
+\operatorname{rank}_{\mathbb{R}}(W) \;\le\; r + 2.
+\end{equation}
+
+For each pair $(v, a) \in M_{K_0} \times \{1, \dots, q\}$, pick one column $i^*(v, a) \in \{1, \dots, k\}$ maximizing $P_v(z_i, \beta_a)$ and form the sparse matrix $V = (V_{v, i})$ retaining only the maximal entries:
+\[
+V_{v, i} \;:=\; \sum_{\substack{1 \le a \le q \\ i^*(v, a) = i}} m_a w_v P_v(z_i, \beta_a).
+\]
+Each row of $V$ has at most $q \le 2t$ nonzero entries, and only finitely many rows are nonzero.
+
+\emph{Step 1: Error $\|W - V\|_1$.} For $i \neq i^*(v, a)$, Lemma~\ref{lem:prox}(3) gives $P_v(z_i, \beta_a) \le P_v(z_i, z_{i^*}) + \mathbf{1}_{v \mid \infty}\log 2$. Bounding $\sum_{i \neq i^*(v, a)} P_v(z_i, z_{i^*}) \le \sum_{1 \le i < j \le k} P_v(z_i, z_j)$ and summing over $v \in M_{K_0}$ via Lemma~\ref{lem:prox}(2) and~\eqref{eq:early-sum} (using $\binom{k}{2} + (k - 1) \le k(k - 1)$ for $k \ge 2$) yields
+\[
+\sum_{v \in M_{K_0}} w_v \sum_{i \neq i^*(v, a)} P_v(z_i, \beta_a) \;\le\; (k - 1)\sum_{i=1}^k \bigl(h(z_i) + \log 2\bigr) \;\le\; k \delta B.
+\]
+Weighting by $|m_a|$ and summing over $a$ via~\eqref{eq:Q-factor}, the total discarded unsigned mass $D_{\mathrm{disc}}$ satisfies
+\begin{equation}\label{eq:W-V}
+\|W - V\|_1 \;\le\; D_{\mathrm{disc}} \;\le\; 2 t k \delta B.
+\end{equation}
+
+\emph{Step 2: Column norms $\|V_i\|_1$.} Choosing $a_0$ with $h(\beta_{a_0}) = B$, Lemma~\ref{lem:prox}(2) gives
+\[
+\sum_{v \in M_{K_0}} \sum_{a=1}^q |m_a| w_v P_v(z_i, \beta_a) \;\ge\; B
+\]
+for every column $i$. For any finite real numbers $\{c_a\}$ with positive sum $P$ and negative-magnitude sum $N$, we have
+\[
+\sum_a |c_a| - \Bigl|\sum_a c_a\Bigr| \;=\; 2\min(P, N) \;\le\; 2\sum_{a < b} \min(|c_a|, |c_b|)
+\]
+(indeed, pick an index $a^*$ attaining the larger of $\max_{c_a > 0} c_a$ and $\max_{c_b < 0} |c_b|$; pairing $a^*$ with all opposite-sign indices $b$ gives $\sum_b \min(|c_{a^*}|, |c_b|) = \sum_b |c_b| \ge \min(P, N)$).
+Applying this to each $V_{v, i}$ and noting that a pair $(a, b)$ meets in $V_{v, i}$ for at most one column $i = i^*(v, a) = i^*(v, b)$ per place $v$, Lemma~\ref{lem:prox}(2)--(3) and $B \ge 4$ bound the total sign cancellation across all columns by $2\sum_{a < b} |m_a m_b|(h(\beta_a) + h(\beta_b) + 2\log 2) \le 4t^2 \cdot 3B = 12 t^2 B$. Hence
+\[
+\sum_{i=1}^k \bigl(B - \|V_i\|_1\bigr)^+ \;\le\; D_{\mathrm{disc}} + 12 t^2 B \;\le\; \frac{k B}{2 \cdot 10^4 t} + 12 t^2 B \;<\; \frac{k B}{8},
+\]
+using $k \ge 10^4 t^2$. Thus at least $3k/4$ columns lie in $I_0 := \{i : \|V_i\|_1 \ge B/2\}$.
+
+\emph{Step 3: Probabilistic row sparsification and linear independence.} Sample a random subset $J \subseteq I_0$ keeping each $i \in I_0$ independently with probability $p = 1/(4t)$. Conditioned on $i \in J$, every row $v \in \operatorname{supp}(V_i)$ has at most $q - 1 \le 2t - 1$ other nonzero columns, so the probability that $v$ is shared with some $j \in J \setminus \{i\}$ is at most $(q - 1) p < 1/2$. By linearity of expectation, the expected $\ell^1$ mass of $V_i$ on shared rows is strictly less than $\frac{1}{2}\|V_i\|_1$; by Markov's inequality, with conditional probability exceeding $1/3$, the unshared $\ell^1$ mass of $V_i$ is at least $\frac{1}{4}\|V_i\|_1 \ge B/8$. Hence the expected count of such columns in $J$ exceeds $\frac{1}{3} p |I_0| \ge p k / 4$.
+
+Fix a deterministic realization $J \subseteq I_0$ achieving a subset $J_1 \subseteq J$ of size $|J_1| \ge p k / 4$ with unshared $\ell^1$ mass at least $B/8$. By~\eqref{eq:W-V}, at most $2 t k \delta B / (B/16) = 32 t k \delta = 32 p k / 10^4 < p k / 8$ columns satisfy $\|W_i - V_i\|_1 \ge B/16$. Removing them leaves $J_2 \subseteq J_1$ of size $|J_2| \ge p k / 8$ where each $i \in J_2$ has rows $\mathcal{R}_i \subseteq \operatorname{supp}(V_i)$ disjoint from all $\operatorname{supp}(V_j)$ ($j \in J_2 \setminus \{i\}$) with $\|V_i|_{\mathcal{R}_i}\|_1 \ge B/8$ and $\|W_i - V_i\|_1 < B/16$. For any nonzero scalar vector $(c_i)_{i \in J_2}$, restricting to $\mathcal{R}_* := \bigsqcup_{i \in J_2} \mathcal{R}_i$ yields
+\[
+\Bigl\|\sum_{i \in J_2} c_i W_i\Big|_{\mathcal{R}_*}\Bigr\|_1 \;\ge\; \sum_{i \in J_2} |c_i|\,\|V_i|_{\mathcal{R}_i}\|_1 - \sum_{i \in J_2} |c_i|\,\|W_i - V_i\|_1 \;>\; \frac{B}{16}\sum_{i \in J_2} |c_i| \;>\; 0.
+\]
+Thus $\{W_i : i \in J_2\}$ is $\mathbb{R}$-linearly independent, so~\eqref{eq:rank-W} gives $p k / 8 \le |J_2| \le r + 2$, i.e., $k \le 32 t(r + 2)$.
+\end{proof}
+
+\subsection{Late hits via depth-\texorpdfstring{$5$}{5} preimages and triangular valuation minor}
+
+\begin{proposition}[Late-hit bound]\label{prop:late}
+There exist effectively computable constants $C_1(d, t, D) \ge 1$ and $g(d, t, D) \ge 1$ such that the number of qualifying finite indices $n \ge 5$ satisfying $U_n \ge 4 d^5 (1 + C_1)(B + u)$ is at most $g(d, t, D)(r + 1)$.
+\end{proposition}
+
+\begin{proof}
+Pick a zero or pole $\beta \in \{\beta_1, \dots, \beta_q\}$ nonexceptional for $f_1$. By Lemma~\ref{lem:depth5}(1) (Appendix~\ref{app:depth5}), pick three distinct points $\theta_1, \theta_2, \theta_3 \in f_1^{-5}(\beta)$ and put $E := K_0(\theta_1, \theta_2, \theta_3)$ (adjoining only finite coordinates), so $[E : \mathbb{Q}] \le D_2 := D(t!)^2 d^{15}$ and $u \ge A^{-1}$ by~\eqref{eq:coset-height}. Since $\widehat{h}_{f_1}(\theta_i) = d^{-5}\widehat{h}_{f_1}(\beta)$, Proposition~\ref{prop:height-comp} and~\eqref{eq:coset-height} give $h(\theta_i) \ll_{d, t, D} B + u$, and Lemma~\ref{lem:disc} gives $d(E) \ll_{d, t, D} B + u$.
+
+Let $S_{\mathrm{bad}} \subset M_E^0$ be the finite places $v$ where: (i) $F^{(1)}$ fails good reduction at $v$; (ii) $|\beta_a|_v > 1$ for some $a$; (iii) $|\beta_a - \beta_b|_v < 1$ for some $a < b$; or (iv) two distinct $\theta_i, \theta_j$ collide modulo $v$. By Lemma~\ref{lem:bad-primes} and height bounds, $\sum_{v \in S_{\mathrm{bad}}} \nu_v \ll_{d, t, D} B + u$.
+
+Let $\mu \in \mathrm{PGL}_2(E)$ send $(\theta_1, \theta_2, \theta_3) \mapsto (0, 1, \infty)$; its matrix height and inverse matrix height are $O_{d, t, D}(B + u)$, so for $n \ge 5$, $h(\mu(y_{n-5})) \ge d^{-5} U_n - O_{d, t, D}(B + u)$. For every qualifying hit $n \ge 5$, $y_n \neq \beta$, so $\mu(y_{n-5}) \in E \setminus \{0, 1\}$. At any $v \notin S_{\mathrm{bad}}$ where $\mu(y_{n-5}) \bmod v \in \{0, 1, \infty\}$, good reduction of $F^{(1)}$ gives $\bar{y}_n = \bar{f}_1^{\circ 5}(\bar{\theta}_i) = \bar{\beta}$, so $|y_n - \beta_a|_v = 1$ for all $\beta_a \neq \beta$ and hence $\operatorname{ord}_v(Q(y_n)) = m_\beta \operatorname{ord}_v(y_n - \beta) \neq 0$.
+
+Applying Theorem~\ref{thm:vojta}(3) with degree bound $D_2$ and $\eta = 1$, subtracting $S_{\mathrm{bad}}$, and absorbing $C_{\mathrm{3mk}}(D_2, 1)$ into $O(u)$ via $u \ge A^{-1}$ produces an effective constant $C_1(d, t, D) \ge 1$ such that
+\begin{equation}\label{eq:late-lower}
+\sum_{\substack{v \in M_E^0 \\ \operatorname{ord}_v(Q(y_n)) \neq 0}} \nu_v \;\ge\; \frac{U_n}{2 d^5} - C_1(B + u).
+\end{equation}
+Conversely, $\sum_{v \in M_E^0} w_v |\log|\gamma|_v| \le 2 h(\gamma)$ and $h(Q(y_n)) \le 2t(A U_n + B + \log 2)$ yield an effective constant $C_2(d, t, D) \ge 1$ such that
+\begin{equation}\label{eq:late-upper}
+\sum_{\substack{v \in M_E^0 \\ \operatorname{ord}_v(Q(y_n)) \neq 0}} \nu_v \;\le\; C_2(U_n + B).
+\end{equation}
+For late hits ($n \ge 5$, $U_n \ge 4 d^5 (1 + C_1)(B + u)$),~\eqref{eq:late-lower} and~\eqref{eq:late-upper} trap the support weight inside $[U_n / (4 d^5),\, 2 C_2 U_n]$. Choose $g = g(d, t, D) \ge 1$ with $2 C_2 / (d^g - 1) < 1 / (4 d^5)$, and partition late hits modulo $g$. For any increasing sublist $n_1 < \dots < n_L$ in one residue class, the prior places up to $m - 1$ have total weight at most $2 C_2 U_{n_m} / (d^g - 1) < U_{n_m} / (4 d^5)$, forcing a fresh place $v_m \in M_E^0$ with $\operatorname{ord}_{v_m}(Q(y_{n_m})) \neq 0$ and $\operatorname{ord}_{v_m}(Q(y_{n_j})) = 0$ ($j < m$). The $L \times L$ integer matrix $(\operatorname{ord}_{v_a}(Q(y_{n_b})))$ is upper-triangular with nonzero diagonal, hence of rank $L$. Since $Q(y_{n_b}) \in \Gamma' \cap E^\times$, the valuation map into $\mathbb{Z}^L$ has image rank at most $r + 1$, giving $L \le r + 1$ per residue class and at most $g(r + 1)$ late hits in total.
+\end{proof}
+
+\subsection{Completion of the proof of Theorem~\ref{thm:cosets}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cosets}]
+Sum the four disjoint ranges for a wandering orbit: (1) at most $1$ index with $y_n = \infty$ and at most $5$ indices with $n < 5$; (2) at most $\max(10^4 t^2, 32t(r + 2))$ early hits (Proposition~\ref{prop:early}); (3) at most $g(d, t, D)(r + 1)$ late hits (Proposition~\ref{prop:late}); and (4) middle hits $\delta B / (2A) < U_n < 4 d^5 (1 + C_1)(B + u)$, where either $B \le u$ (so $d^n < 8 d^5 (1 + C_1)$) or $B > u$ (so $U_n$ varies by a ratio less than $16 A d^5 (1 + C_1) / \delta$), yielding at most $1 + \lfloor \log_d(16 A d^5 (1 + C_1) / \delta) \rfloor$ middle hits. Taking $C_{\mathrm{eff}}(d, t, D)$ to exceed both this total coefficient of $(1 + r)$ and $B_{\mathrm{eff}}(d, D)$ (for preperiodic $x$) completes the proof.
+\end{proof}
+
+\section{Linear-in-\texorpdfstring{$|S|$}{|S|} relative \texorpdfstring{$S$}{S}-integrality and primitive prime divisors}\label{sec:s-integral}
+
+We now prove Theorem~\ref{thm:s-int}. Notably, the main bound of Theorem~\ref{thm:s-int}(1) (with its initial logarithmic term) uses solely the $1$-dimensional specialization Theorem~\ref{thm:vojta}(3) (independently of Theorems~\ref{thm:ms} and~\ref{thm:dl}); Theorems~\ref{thm:ms} and~\ref{thm:dl} enter only to eliminate the logarithmic term on normalized models and in Theorem~\ref{thm:s-int}(2).
+
+\subsection{Proof of Theorem~\ref{thm:s-int}(1): linear-in-\texorpdfstring{$|S|$}{|S|} relative \texorpdfstring{$S$}{S}-integrality}\label{sec:s-int-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:s-int}(1)]
+Let $F = (F_0, F_1)$ lift $f$ with one coefficient normalized to $1$, let $x \in \mathbb{P}^1(K)$ be wandering ($u := \widehat{h}_f(x) > 0$), $\beta \in \mathbb{P}^1(K)$ nonexceptional, and $S \supseteq M_K^\infty$ finite ($|S| \ge 1$).
+
+\emph{Step 1: Initial height restart.} Set $n_0 := \lceil \log_d^+((1 + h_{\mathrm{coeff}}(f))/u) \rceil$, discarding the first $n_0 \le \log_d^+((1 + h_{\mathrm{coeff}}(f))/u) + 1$ indices (absorbing $+1$ into $C_{\mathrm{eff}}^{\mathrm{int}}|S|$). Put $x' := f^{\circ n_0}(x)$ and $y_n := f^{\circ n}(x')$, so $u' := \widehat{h}_f(x') = d^{n_0} u \ge 1 + h_{\mathrm{coeff}}(f) \ge 1$ and, with $A := C(d) + 2$, $1 + h(y_n) \le A d^n u'$ for all $n \ge 0$ by~\eqref{eq:height-comp}. Put $B := h(\beta) \ge 0$. Any $S$-integral iterate $y_n$ satisfies $y_n \neq \beta$ because $M_K^0 \setminus S$ is infinite.
+
+\emph{Step 2: Early range ($d^n u' \le B/(8A)$).} Let $n_1 < \dots < n_k$ be the $S$-integral indices in this range ($k \ge 1$). Then $B \ge 8 A u' \ge 24$, and $\sum_{i=1}^k (1 + h(y_{n_i})) \le A u' \frac{d}{d-1} \frac{B}{8 A u'} \le B / 4$. By Lemma~\ref{lem:prox}(1)--(2) and $S$-integrality ($P_v(y_{n_i}, \beta) = 0$ for all $v \in M_K^0 \setminus S$),
+\[
+k B \;\le\; \sum_{i=1}^k \bigl(h(y_{n_i}) + B + \log 2\bigr) \;=\; \sum_{v \in S} w_v \sum_{i=1}^k P_v(y_{n_i}, \beta).
+\]
+For each $v \in S$, pick $i_v \in \{1, \dots, k\}$ maximizing $P_v(y_{n_i}, \beta)$. For $i \neq i_v$, Lemma~\ref{lem:prox}(3) bounds $P_v(y_{n_i}, \beta) \le P_v(y_{n_i}, y_{n_{i_v}}) + \mathbf{1}_{v \mid \infty}\log 2$. Summing over $i \neq i_v$ and $v \in S$, extending to $M_K$, and applying Lemma~\ref{lem:prox}(2) yields
+\[
+\sum_{v \in S} w_v \sum_{i \neq i_v} P_v(y_{n_i}, \beta) \;\le\; \sum_{1 \le i < j \le k} \bigl(h(y_{n_i}) + h(y_{n_j}) + 2\log 2\bigr) \;\le\; k \sum_{i=1}^k \bigl(1 + h(y_{n_i})\bigr) \;\le\; \frac{k B}{4}.
+\]
+Each retained term satisfies $w_v P_v(y_{n_{i_v}}, \beta) \le h(y_{n_{i_v}}) + B + \log 2 \le 2 B$ (since $B \ge 24$). Hence $k B \le k B / 4 + 2 B |S|$, giving $k \le \frac{8}{3}|S| < 3|S|$.
+
+\emph{Step 3: Late range via depth-$5$ preimages and Theorem~\ref{thm:vojta}(3).} By Lemma~\ref{lem:depth5}(1), pick three distinct points $\theta_1, \theta_2, \theta_3 \in f^{-5}(\beta)$, and let $E \subseteq K(\theta_1, \theta_2, \theta_3)$ be generated over $\mathbb{Q}$ by the normalized coefficients of $F$ and the finite affine coordinates of $x', \beta, \theta_1, \theta_2, \theta_3$, so $[E : \mathbb{Q}] \le D_5 := D d^{15}$. Since $\widehat{h}_f(\theta_i) = d^{-5}\widehat{h}_f(\beta) \le B + C u'$, Lemma~\ref{lem:disc} gives $d(E) \le C_3(d, D)(B + u')$. Let $\mu \in \mathrm{PGL}_2(E)$ send $(\theta_1, \theta_2, \theta_3) \mapsto (0, 1, \infty)$; then $h(\mu^{\pm 1}) \le C_4(d)(B + u')$, so $h(\mu(P)) \ge h(P) - C_4(d)(B + u') - \log 2$.
+
+Let $\Sigma_{\mathrm{exc}} \subset M_E^0$ be the finite places where either $F$ fails good reduction or $\theta_i \equiv \theta_j$ for some $i < j$; Lemma~\ref{lem:bad-primes} and Lemma~\ref{lem:prox}(2) give $\sum_{w \in \Sigma_{\mathrm{exc}}} \nu_w \le C_5(d)(B + u')$. For any $n \ge 5$ with $y_n \neq \beta$, applying Theorem~\ref{thm:vojta}(3) with degree bound $D_5$ and $\eta = 1$ to $\mu(y_{n-5}) \in E \setminus \{0, 1\}$ and subtracting $\Sigma_{\mathrm{exc}}$ (using good reduction at $w \notin \Sigma_{\mathrm{exc}}$ to pass from $y_{n-5} \equiv \theta_i \pmod{w}$ to $y_n \equiv \beta \pmod{w}$) yields
+\begin{equation}\label{eq:sint-Wn}
+W_n \;:=\; \sum_{\substack{w \in M_E^0 \\ y_n \equiv \beta \pmod{w}}} \nu_w \;\ge\; \frac{d^n u'}{2 d^5} - C_6(d, D)(B + u'),
+\end{equation}
+while Lemma~\ref{lem:prox}(1)--(2) gives $W_n \le h(y_n) + B + \log 2 \le C_7(d)(d^n u' + B)$ ($C_7 := A + 1$).
+
+Call $n \ge 5$ \emph{late} if $d^n u' \ge C_8(d, D)(B + u')$, where $C_8 := 4 d^5 (1 + C_6)$. For late $n$, $W_n \in [d^n u' / (4 d^5),\, 2 C_7 d^n u']$. Pick the least integer $g = g(d) \ge 1$ with $2 C_7 / (d^g - 1) < 1 / (4 d^5)$, and partition late $S$-integral indices modulo $g$. For any finite increasing sublist $n_1 < \dots < n_q$ in one residue class, $\sum_{i=1}^{j-1} W_{n_i} < d^{n_j} u' / (4 d^5) \le W_{n_j}$, yielding pairwise distinct places $w_1, \dots, w_q \in M_E^0$ with $y_{n_j} \equiv \beta \pmod{w_j}$. Put $L := E K$; choosing $\tilde{w}_j \in M_L^0$ above $w_j$ and restricting to $v_j := \tilde{w}_j|_K$, since $y_{n_j}, \beta \in \mathbb{P}^1(K)$, we get $y_{n_j} \equiv \beta \pmod{v_j}$, forcing $v_j \in S \cap M_K^0$. Because each place of $K$ splits into at most $[L : K] \le D_5$ places of $L$, at most $D_5 |S|$ places of $E$ lie beneath places of $L$ over $S$, so $q \le D_5 |S|$ per residue class and at most $g D_5 |S|$ late indices in total.
+
+\emph{Step 4: Middle range and normalized models.} At most $5$ indices have $n < 5$, and the middle range $B/(8A) < d^n u' < C_8(B + u')$ contains at most $1 + \log_d(16 A C_8)$ indices (whether $B \le u'$ or $B > u'$). Summing yields the stated linear bound with $C_{\mathrm{eff}}^{\mathrm{int}}(d, D) := 7 + \lceil \log_d(16 A C_8) \rceil + 3 + g D_5$. When $h_{\mathrm{coeff}}(f) \le C_0 M(f, K)$ (which holds for every monic centered polynomial by Proposition~\ref{prop:monic} in Appendix~\ref{app:monic}), Theorem~\ref{thm:dl}(1) gives $(1 + h_{\mathrm{coeff}}(f))/u \le (1 + C_0)/\kappa_{\mathrm{eff}}(d, D)$, removing the logarithmic term.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:s-int}(2): effective uniform primitive prime divisors}
+
+\begin{proof}[Proof of Theorem~\ref{thm:s-int}(2)]
+Assume $h_{\mathrm{coeff}}(f) \le C_0 M(f, K)$ and $h(\beta) \le A_0 u$, where $u := \widehat{h}_f(x) > 0$. By Theorem~\ref{thm:dl}(1), $1 + h_{\mathrm{coeff}}(f) \le A_1 u$ with $A_1 := (1 + C_0)/\kappa_{\mathrm{eff}}(d, D)$, so $1 \le A_1 u$, $h(x) \le (1 + C A_1) u$, and $B := h(\beta) \le A_0 u$. Note that $h(\beta) \le A_0(d, D, C_0) u$ holds automatically whenever $\beta$ is preperiodic (by~\eqref{eq:height-comp}), $\beta = x$, or $\beta$ is a critical point or critical value of $f$ (finite critical points are roots of the affine Wronskian of $F_0(z, 1), F_1(z, 1)$ of height $O_d(1 + h_{\mathrm{coeff}}(f))$, and~\eqref{eq:height-comp} bounds critical values). Write $y_n := f^{\circ n}(x)$.
+
+\emph{Case 1: $\beta$ is not periodic.} Pick three distinct $\theta_1, \theta_2, \theta_3 \in f^{-5}(\beta)$ (Lemma~\ref{lem:depth5}(1)), form $E$ as in Section~\ref{sec:s-int-proof} ($[E : \mathbb{Q}] \le D_5 = D d^{15}$), and let $\mu \in \mathrm{PGL}_2(E)$ send $(\theta_1, \theta_2, \theta_3) \mapsto (0, 1, \infty)$. Every generator height, $d(E)$, $h(\mu^{\pm 1})$, and bad-prime weight is $O_{d, D, C_0, A_0}(u)$. Fix an integer $g \ge 1$ to be chosen solely from $(d, D, C_0, A_0)$. Since $\beta$ is non-periodic, $f^{\circ i}(\beta) \neq \beta$ for $1 \le i \le g$; augment $\Sigma_{\mathrm{exc}}$ by all finite places $w \in M_E^0$ where $f^{\circ i}(\beta) \equiv \beta \pmod{w}$ for some $1 \le i \le g$, obtaining $\Sigma_{\mathrm{exc}, g}$ of total weight $\le C_9(d, D, C_0, A_0, g)\, u$. For $n \ge \max(5, g)$ with $y_n \neq \beta$, Theorem~\ref{thm:vojta}(3) (exactly as in~\eqref{eq:sint-Wn}) gives
+\[
+\sum_{\substack{w \in M_E^0 \setminus \Sigma_{\mathrm{exc}, g} \\ y_n \equiv \beta \pmod{w}}} \nu_w \;\ge\; \frac{d^n u}{2 d^5} - C_{10}(d, D, C_0, A_0, g)\, u.
+\]
+No place $w \notin \Sigma_{\mathrm{exc}, g}$ with $y_n \equiv \beta \pmod{w}$ can satisfy $y_j \equiv \beta \pmod{w}$ for $n - g \le j < n$ (else good reduction gives $f^{\circ(n-j)}(\beta) \equiv \beta \pmod{w}$, contradicting $w \notin \Sigma_{\mathrm{exc}, g}$). Meanwhile, putting $H_{\mathrm{old}} := C A_1 + A_0 + A_1$, $C_{11} := 1 + H_{\mathrm{old}}$ (independent of $g$), and $m := n - g$, Lemma~\ref{lem:prox}(1)--(2) bounds the total weight of all places $w \in M_E^0$ where $y_j \equiv \beta \pmod{w}$ for some $0 \le j < m$ ($y_j \neq \beta$) by
+\[
+\sum_{j=0}^{m-1} (d^j + H_{\mathrm{old}}) u \;\le\; C_{11} u\,\frac{d^m - 1}{d - 1} \;\le\; \frac{C_{11}}{d^g(d - 1)}\, d^n u.
+\]
+Choose $g = g(d, D, C_0, A_0) \ge 1$ with $C_{11} / (d^g(d - 1)) \le 1 / (4 d^5)$, and then $N_1 = N_1(d, D, C_0, A_0) \ge \max(5, g)$ with $d^n / (4 d^5) > C_{10}$ for all $n \ge N_1$. Then every $n \ge N_1$ ($y_n \neq \beta$) admits $w \in M_E^0 \setminus \Sigma_{\mathrm{exc}, g}$ with $y_n \equiv \beta \pmod{w}$ and $y_j \not\equiv \beta \pmod{w}$ for all $0 \le j < n$ ($y_j \neq \beta$).
+
+\emph{Case 2: $\beta$ is periodic of exact period $p \ge 1$.} (Nonperiodic preimages are likewise used in~\cite[Theorem~1.1]{GNT13} to obtain non-uniform primitive prime divisors at periodic targets under $abc$, building on~\cite{IS09}; compare~\cite{Loo20} for uniform unicritical bounds.) By Theorem~\ref{thm:ms}, $p \le B_{\mathrm{eff}}(d, D)$. By Lemma~\ref{lem:depth5}(2), there exist $r \in \{1, 2, 3\}$ ($r \le p$), an off-cycle $\alpha \in f^{-r}(\beta) \setminus \mathcal{C}$, and three distinct $\theta_1, \theta_2, \theta_3 \in f^{-5}(\alpha) \subseteq f^{-k}(\beta)$ ($k := r + 5 \le 8$) such that $\theta_i \notin \mathcal{C}$ and $f^{\circ m}(\theta_i) \neq \beta$ for all $0 \le m < k$, where $\mathcal{C}$ is the periodic cycle of $\beta$. Form $E$ generated over $\mathbb{Q}$ by normalized coefficients of $F$ and finite coordinates of $x, \beta, \theta_1, \theta_2, \theta_3$, so $[E : \mathbb{Q}] \le D_8 := D d^{24}$ and $d(E) \le C_{12}(d, D, C_0) u$.
+
+Let $\mu \in \mathrm{PGL}_2(E)$ send $(\theta_1, \theta_2, \theta_3) \mapsto (0, 1, \infty)$, and let $\Sigma_{\mathrm{per}} \subset M_E^0$ comprise all finite places $w$ where: (i) $F$ fails good reduction; (ii) $\theta_i \equiv \theta_j$ ($i < j$); (iii) $\theta_i \equiv \gamma$ for some $\gamma \in \mathcal{C}$; or (iv) $f^{\circ m}(\theta_i) \equiv \beta$ for some $1 \le m < k$. Since every pair is distinct, every point has height $\le C A_1 u$, and $|\mathcal{C}| = p \le B_{\mathrm{eff}}(d, D)$, we get $\sum_{w \in \Sigma_{\mathrm{per}}} \nu_w \le C_{13}(d, D, C_0) u$. For $n \ge k$ ($y_n \neq \beta$), Theorem~\ref{thm:vojta}(3) applied to $\mu(y_{n-k})$ yields a weight of places $w \notin \Sigma_{\mathrm{per}}$ with $\mu(y_{n-k}) \bmod w \in \{0, 1, \infty\}$ at least $d^n u / (2 d^8) - C_{14}(d, D, C_0) u$. Choosing $N_2(d, D, C_0) \ge 8$ with $d^n > 2 d^8 C_{14}$ for all $n \ge N_2$, every $n \ge N_2$ ($y_n \neq \beta$) admits $w \notin \Sigma_{\mathrm{per}}$ with $y_{n-k} \equiv \theta_i \pmod{w}$: (1) good reduction gives $y_n \equiv f^{\circ k}(\theta_i) = \beta \pmod{w}$; (2) for $0 \le j \le n - k$, $y_j \equiv \beta \pmod{w}$ would force $y_{n-k} \equiv f^{\circ(n-k-j)}(\beta) \in \mathcal{C} \pmod{w}$ and hence $\theta_i \equiv f^{\circ(n-k-j)}(\beta) \pmod{w}$, contradicting (iii); (3) for $n - k < j < n$, $y_j \equiv f^{\circ(j-(n-k))}(\theta_i) \not\equiv \beta \pmod{w}$ by (iv).
+
+\emph{Prime descent to $K$.} Set $N_{\mathrm{eff}} := \max(N_1, N_2)$. In both cases, pick a place $\tilde{w}$ of $L := E K$ extending $w$ and set $v := \tilde{w}|_K \in M_K^0$. Because normalized coefficients of $F$ and $x, \beta, y_j$ lie in $K \cap E$, good reduction of $F$ and all reduction congruences/non-congruences descend verbatim from $w$ to $v$.
+\end{proof}
+
+
+\section{Discussion}\label{sec:discussion}
+
+The methods and results of this paper leave three natural directions open for further investigation.
+
+\begin{question}[Higher-dimensional polarized endomorphisms]
+While Theorem~\ref{thm:higher} establishes effective uniform boundedness for split rational maps, non-degenerate triangular rational skew products, and triangular polynomial morphisms in arbitrary dimension $N \ge 1$, does the full Morton--Silverman conjecture hold effectively for arbitrary polarized endomorphisms $f : \mathbb{P}^N_K \to \mathbb{P}^N_K$ of dimension $N \ge 2$ under Theorem~\ref{thm:vojta}?
+\end{question}
+
+\begin{question}[Explicit closed-form dependence on $d, t, D$ and sharpness for $S$-units]
+Every constant in Theorems~\ref{thm:cosets}--\ref{thm:higher} is effectively computable by a terminating algorithm from the effective constants of Theorem~\ref{thm:vojta}. Can one obtain explicit closed-form bounds in $(d, t, D)$---and determine whether the linear dependence $O_{d,t,D}(|S|)$ on $|S|$ in Theorem~\ref{thm:cosets} for $S$-units can be sharpened further, or whether linear growth in $|S|$ is already optimal for $\mathcal{O}_{K, S}^\times$?
+\end{question}
+
+\begin{question}[Elementary proofs independent of truncated Vojta]
+Can one prove linear-in-rank multiplicative coset bounds, linear-in-$|S|$ relative $S$-integrality without polylogarithmic losses, or twist-sensitive minimal-resultant Dynamical Lang bounds for low-degree non-polynomial rational maps over $\mathbb{Q}$ directly without invoking Theorem~\ref{thm:vojta}~\cite{OAI26}?
+\end{question}
+
+\appendix
+\section{Auxiliary height, discriminant, proximity, and preimage lemmas}\label{app:aux}
+
+This appendix gathers five self-contained unconditional lemmas used in Sections~\ref{sec:prelim}--\ref{sec:s-integral}: the projective moduli-height comparison, the row-wise Hadamard discriminant bound, the homogeneous and affine proximity inequalities, the depth-$5$ Riemann--Hurwitz preimage lemma with its periodic off-cycle branch, and the height comparison for monic centered polynomials.
+
+\subsection{Moduli-height comparison}\label{app:moduli}
+
+\begin{proof}[Proof of Proposition~\ref{prop:moduli}]
+Compose the quotient morphism $\mathrm{Rat}_d \to \mathcal{M}_d$ with $\iota : \mathcal{M}_d \hookrightarrow \mathbb{P}^N_{\mathbb{Q}}$, clear denominators in the rational coordinate functions on $\mathrm{Rat}_d \subset \mathbb{P}^{2d+1}_{\mathbb{Q}}$, and divide out their greatest common homogeneous polynomial factor in the unique factorization domain $\mathbb{Z}[\mathrm{coeffs}(F_0, F_1)]$ to obtain a tuple of homogeneous integer polynomials $(G_0, \dots, G_N)$ of common degree $k_0 \ge 1$ with $\gcd(G_0, \dots, G_N) = 1$.
+
+We claim that $G_0, \dots, G_N$ have no common zero on $\mathrm{Rat}_d$. Indeed, at any point $p \in \mathrm{Rat}_d$, choose an index $j$ whose target coordinate in $\iota(\langle p \rangle) \in \mathbb{P}^N$ is nonzero; then every quotient $G_i / G_j$ lies in the Zariski local ring $\mathcal{O}_{\mathbb{P}^{2d+1}_{\overline{\mathbb{Q}}}, p}$, which is a unique factorization domain. If $G_j(p) = 0$, then any irreducible homogeneous factor $H$ of $G_j$ over $\overline{\mathbb{Q}}$ vanishing at $p$ divides every $G_i$ in $\mathcal{O}_{\mathbb{P}^{2d+1}_{\overline{\mathbb{Q}}}, p}$ and hence in $\overline{\mathbb{Q}}[\mathrm{coeffs}(F_0, F_1)]$; therefore its $\mathbb{Q}$-irreducible multiple divides every $G_i$ in $\mathbb{Q}[\mathrm{coeffs}(F_0, F_1)]$, contradicting $\gcd(G_0, \dots, G_N) = 1$. (When $\iota$ is presented directly by common-degree $\mathrm{SL}_2$-invariants $I_0, \dots, I_N$ with no common zero on $\mathrm{Rat}_d$, take $G_j = I_j$; rescaling any lift of $\gamma \in \mathrm{PGL}_2(\overline{\mathbb{Q}})$ to $\mathrm{SL}_2(\overline{\mathbb{Q}})$ cancels the common homogeneous scalar, leaving $[G_0(F) : \dots : G_N(F)]$ invariant under $\mathrm{PGL}_2$.)
+
+Now let $\gamma \in \mathrm{PGL}_2(K)$ attain the minimum in $M(f, K) = 1 + h_{\mathrm{coeff}}(\gamma \circ f \circ \gamma^{-1})$, and let $F = (F_0, F_1)$ be a homogeneous lift of $\gamma \circ f \circ \gamma^{-1}$. Then $[G_0(F) : \dots : G_N(F)] = \iota(\langle f \rangle)$. Writing $S_{\mathrm{inv}}$ for the maximum sum of absolute values of integer coefficients of any $G_j$, we have $|G_j(F)|_v \le \|F\|_v^{k_0}$ at every finite place $v$ and $|G_j(F)|_v \le S_{\mathrm{inv}}\|F\|_v^{k_0}$ at every archimedean place $v$. Taking logarithms and summing with weights $w_v$ yields
+\[
+h_{\mathcal{M}_d}(\langle f \rangle) \;=\; \sum_{v \in M_K} w_v \log\max_{0 \le j \le N} |G_j(F)|_v \;\le\; k_0 h(F) + \log S_{\mathrm{inv}} \;\le\; (k_0 + \log^+ S_{\mathrm{inv}})\, M(f, K),
+\]
+since $M(f, K) = 1 + h(F) \ge 1$. Taking $C_{\mathrm{mod}} := k_0 + \log^+ S_{\mathrm{inv}} + 1$ completes the proof.
+\end{proof}
+
+\subsection{Row-wise Hadamard discriminant bound}\label{app:disc}
+
+\begin{lemma}[Discriminant bound]\label{lem:disc}
+If $E = \mathbb{Q}(u_1, \dots, u_b)$ is a number field of degree $r = [E : \mathbb{Q}]$, then
+\begin{equation}\label{eq:disc}
+d(E) \;=\; \frac{\log|\operatorname{Disc} E|}{r} \;\le\; \log r + 2(r - 1)\, h(1 : u_1 : \dots : u_b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The $\mathbb{Q}$-span of the monomials in $u_1, \dots, u_b$ of total degree at most $j$ grows strictly with $j$ until it equals the whole field $E$: equality in two consecutive degrees implies stability under multiplication by every generator, and the span contains $1$. Hence we may choose a $\mathbb{Q}$-basis of $E$ consisting of $r$ monomials of degrees at most $r - 1$. Let $I$ be the integral ideal of $\mathcal{O}_E$ whose prime exponents are the largest pole orders among $u_1, \dots, u_b$ (and zero where all generators are integral). The $\mathbb{Z}$-lattice spanned by this basis lies inside $I^{-(r-1)}$, so its absolute discriminant is at least $|\operatorname{Disc} E|\,(\mathrm{N} I)^{-2(r-1)}$ by the index formula.
+
+For each complex embedding $\sigma : E \hookrightarrow \mathbb{C}$, put $B_\sigma := \max(1, |\sigma u_1|, \dots, |\sigma u_b|)$. The row indexed by $\sigma$ of the matrix of embeddings of the basis has Euclidean norm at most $\sqrt{r}\, B_\sigma^{r-1}$. Hadamard's inequality applied to these rows bounds the lattice discriminant by $r^r \prod_\sigma B_\sigma^{2(r-1)}$. Since $\log \mathrm{N} I + \sum_\sigma \log B_\sigma = r\, h(1 : u_1 : \dots : u_b)$, comparing the lower and upper bounds gives~\eqref{eq:disc}.
+\end{proof}
+
+\subsection{Homogeneous and affine proximity inequalities}\label{app:prox}
+
+For any number field $L$, any place $v \in M_L$, and any two distinct points $P = [P_0 : P_1]$ and $Q = [Q_0 : Q_1]$ in $\mathbb{P}^1(L)$, define the \emph{homogeneous projective proximity}
+\[
+P_v(P, Q) \;:=\; \log\frac{\|P\|_v \|Q\|_v}{|P_0 Q_1 - P_1 Q_0|_v} \;+\; \mathbf{1}_{v \mid \infty}\log 2,
+\]
+where $\|P\|_v := \max(|P_0|_v, |P_1|_v)$. For distinct finite points $z, w \in L$, identifying $z$ with $[1 : z]$ specializes this identically to the affine proximity
+\[
+P_v(z, w) \;=\; \log\frac{\max(1, |z|_v)\max(1, |w|_v)}{|z - w|_v} \;+\; \mathbf{1}_{v \mid \infty}\log 2.
+\]
+
+\begin{lemma}[Properties of projective and affine proximity]\label{lem:prox}
+For all pairwise distinct points $P, Q, \beta \in \mathbb{P}^1(L)$:
+\begin{enumerate}
+\item $P_v(P, Q) \ge 0$ for every $v \in M_L$, and for a finite place $v \in M_L^0$ we have $P_v(P, Q) > 0$ if and only if $P \equiv Q \pmod{v}$, in which case $P_v(P, Q) \ge \log|\pi_v|_v^{-1}$.
+\item $\sum_{v \in M_L} w_v P_v(P, Q) = h(P) + h(Q) + \log 2$.
+\item For every $v \in M_L$,
+\[
+\min\bigl(P_v(P, \beta),\; P_v(Q, \beta)\bigr) \;\le\; P_v(P, Q) \;+\; \mathbf{1}_{v \mid \infty}\log 2.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At $v \in M_L^0$, $|P_0 Q_1 - P_1 Q_0|_v \le \max(|P_0 Q_1|_v, |P_1 Q_0|_v) \le \|P\|_v \|Q\|_v$, with strict inequality if and only if locally primitive reductions of $P$ and $Q$ are proportional over $\kappa(v)$, i.e., $P \equiv Q \pmod{v}$. Choosing locally primitive lifts ($\|P\|_v = \|Q\|_v = 1$), the determinant $P_0 Q_1 - P_1 Q_0$ then lies in the maximal ideal $\mathfrak{m}_v$, so $|P_0 Q_1 - P_1 Q_0|_v \le |\pi_v|_v = p^{-1/e_v}$, giving $P_v(P, Q) \ge \log|\pi_v|_v^{-1}$. At $v \in M_L^\infty$, $|P_0 Q_1 - P_1 Q_0|_v \le 2\|P\|_v\|Q\|_v$, so $P_v(P, Q) \ge 0$.
+
+(2) Since $P_0 Q_1 - P_1 Q_0 \in L^\times$, the product formula gives $\sum_{v \in M_L} w_v \log|P_0 Q_1 - P_1 Q_0|_v = 0$, while $\sum_{v \mid \infty} w_v \log 2 = \log 2$.
+
+(3) Fix $v \in M_L$ and scale homogeneous lifts over $\mathbb{C}_v$ so that $\|P\|_v = \|Q\|_v = \|\beta\|_v = 1$. Choose $i \in \{0, 1\}$ with $|\beta_i|_v = 1$. Writing $P \wedge Q := P_0 Q_1 - P_1 Q_0$, the Pl\"ucker identity $\beta_i(P \wedge Q) = P_i(\beta \wedge Q) - Q_i(\beta \wedge P)$ yields
+\[
+|P \wedge Q|_v \;\le\;
+\begin{cases}
+\max(|\beta \wedge P|_v,\, |\beta \wedge Q|_v) & (v \in M_L^0), \\
+2\max(|\beta \wedge P|_v,\, |\beta \wedge Q|_v) & (v \in M_L^\infty).
+\end{cases}
+\]
+Taking $-\log$, substituting $-\log|X \wedge Y|_v = P_v(X, Y) - \mathbf{1}_{v \mid \infty}\log 2$ for unit lifts, and rearranging yields (3).
+\end{proof}
+
+\subsection{Depth-\texorpdfstring{$5$}{5} preimage lemma and periodic off-cycle branch}\label{app:depth5}
+
+Recall that $\beta \in \mathbb{P}^1(\overline{\mathbb{Q}})$ is \emph{exceptional} for a rational map $f : \mathbb{P}^1_{\overline{\mathbb{Q}}} \to \mathbb{P}^1_{\overline{\mathbb{Q}}}$ of degree $d \ge 2$ if its backward orbit $\bigcup_{m \ge 0} f^{-m}(\beta)$ is finite (equivalently, $|f^{-2}(\beta)| = 1$ and $f^{\circ 2}(\beta) = \beta$). Part~(2) below gives an explicit depth-$\le 8$ off-cycle preimage branch yielding our uniform cutoff in Theorem~\ref{thm:s-int}(2) (compare the non-uniform use of nonperiodic preimages in~\cite{GNT13}).
+
+\begin{lemma}[Depth-$5$ preimages and periodic off-cycle branch]\label{lem:depth5}
+Let $f : \mathbb{P}^1_{\overline{\mathbb{Q}}} \to \mathbb{P}^1_{\overline{\mathbb{Q}}}$ be a rational map of degree $d \ge 2$, and let $\beta \in \mathbb{P}^1(\overline{\mathbb{Q}})$ be nonexceptional for $f$.
+\begin{enumerate}
+\item The fifth inverse image $f^{-5}(\beta)$ contains at least three distinct points.
+\item If $\beta$ is periodic under $f$ of exact period $p \ge 1$ with cycle $\mathcal{C} = \{\beta, f(\beta), \dots, f^{\circ(p-1)}(\beta)\}$, then there exist an integer $r \in \{1, 2, 3\}$ with $r \le p$ and a strictly preperiodic off-cycle point $\alpha \in f^{-r}(\beta) \setminus \mathcal{C}$ such that $f^{\circ m}(\alpha) \neq \beta$ for all $0 \le m < r$. Consequently, setting $k := r + 5 \le 8$, the set $f^{-5}(\alpha) \subseteq f^{-k}(\beta)$ contains at least three distinct points $\theta_1, \theta_2, \theta_3$ such that $\theta_i \notin \mathcal{C}$ and $f^{\circ m}(\theta_i) \neq \beta$ for every $0 \le m < k$ and every $i \in \{1, 2, 3\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the Riemann--Hurwitz formula on $\mathbb{P}^1$, $\sum_{P \in \mathbb{P}^1} (e_f(P) - 1) = 2d - 2$. A singleton fiber $f^{-1}(w) = \{z\}$ has $e_f(z) = d$, contributing $d - 1$ to this sum; hence at most two points of $\mathbb{P}^1(\overline{\mathbb{Q}})$ have singleton inverse images.
+
+(1) Set $S_m := f^{-m}(\beta)$ for $m \ge 0$, so $|S_0| = 1$ and $|S_0| \le |S_1| \le |S_2| \le \cdots$ by surjectivity of $f$. We first claim $|S_3| \ge 2$. Otherwise $S_0 = \{w_0\}$, $S_1 = \{w_1\}$, $S_2 = \{w_2\}$, and $S_3 = \{w_3\}$ are all singletons, so $w_0, w_1, w_2$ all have singleton inverse images, forcing two of them to coincide. If $w_1 = w_0$, then $f^{-1}(w_0) = \{w_0\}$; if $w_2 = w_1$, then $w_1 = f(w_2) = f(w_1) = w_0$, again giving $f^{-1}(w_0) = \{w_0\}$; if $w_2 = w_0$, then $f^{-1}(\{w_0, w_1\}) = \{w_0, w_1\}$. In every case $\bigcup_{m \ge 0} S_m$ has cardinality at most $2$, contradicting nonexceptionality of $\beta = w_0$. Thus $|S_3| \ge 2$.
+
+If $|S_3| \ge 3$, then $|S_5| \ge |S_3| \ge 3$ immediately. Suppose instead that $|S_3| = |S_4| = |S_5| = 2$. Writing $S_3 = \{a_1, a_2\}$ and $S_4 = \{b_1, b_2\}$, each of $a_1, a_2$ must have a singleton inverse image (else $|S_4| \ge 3$), and likewise each of $b_1, b_2$ must have a singleton inverse image (else $|S_5| \ge 3$). Since at most two points have singleton inverse images, $\{b_1, b_2\} = \{a_1, a_2\}$. Hence $f^{-1}(\{a_1, a_2\}) = \{a_1, a_2\}$, so $S_m = \{a_1, a_2\}$ for all $m \ge 3$, again contradicting nonexceptionality of $\beta$. Therefore $|S_5| \ge 3$.
+
+(2) Label the cycle as $\beta_0 = \beta$, $\beta_j = f^{\circ j}(\beta_0)$ ($j \in \mathbb{Z}/p\mathbb{Z}$). For $r = 1, 2, 3$ (with $r \le p$), ask whether $f^{-1}(\beta_{p - r + 1})$ contains a point outside $\mathcal{C}$. If it fails for $r = 1$, then $f^{-1}(\beta_0) = \{\beta_{p-1}\}$, so $\beta_{p-1}$ is totally ramified (and $p \ge 2$, else $\beta_0$ is exceptional). If it also fails for $r = 2$, then $f^{-1}(\beta_{p-1}) = \{\beta_{p-2}\}$, so $\beta_{p-2}$ is also totally ramified (and $p \ge 3$, else $\beta_{p-2} = \beta_0$ gives an exceptional $2$-cycle). Then $\beta_{p-1}$ and $\beta_{p-2}$ are two distinct totally ramified points exhausting the entire ramification budget $2d - 2$; hence $f^{-1}(\beta_{p-2})$ cannot be a singleton $\{\beta_{p-3}\}$, and must contain a point $\alpha \notin \mathcal{C}$ (since the only cycle point mapping to $\beta_{p-2}$ is $\beta_{p-3}$).
+
+Taking the minimal such $r \in \{1, 2, 3\}$ ($r \le p$) yields $\alpha \in f^{-1}(\beta_{p-r+1}) \setminus \mathcal{C}$. Then $f^{\circ r}(\alpha) = \beta_0 = \beta$, while for $1 \le m < r$ we have $f^{\circ m}(\alpha) = \beta_{p-r+m} \neq \beta_0$ (since $1 \le p - r + m \le p - 1$), and $\alpha \notin \mathcal{C}$ so $\alpha \neq \beta_0$. Because $f(\alpha) \in \mathcal{C}$ and $\alpha \notin \mathcal{C}$, $\alpha$ is strictly preperiodic, hence nonexceptional. Applying (1) to $\alpha$ produces three distinct points $\theta_1, \theta_2, \theta_3 \in f^{-5}(\alpha) \subseteq f^{-k}(\beta)$ ($k = r + 5 \le 8$). For $0 \le m \le 5$, $f^{\circ m}(\theta_i) \notin \mathcal{C}$ (otherwise $f^{\circ 5}(\theta_i) = \alpha \in \mathcal{C}$, contradiction), and for $5 < m < k$, $f^{\circ m}(\theta_i) = f^{\circ(m-5)}(\alpha) \neq \beta$.
+\end{proof}
+
+\subsection{Monic centered polynomial models}\label{app:monic}
+
+\begin{proposition}[Monic centered polynomials have controlled coefficient height]\label{prop:monic}
+For every integer $d \ge 2$, there exists an effectively computable constant $C_0(d) \ge 1$ depending only on $d$ such that every monic centered polynomial $f(z) = z^d + c_{d-2} z^{d-2} + \dots + c_0 \in K[z]$ over any number field $K$ satisfies $h_{\mathrm{coeff}}(f) \le C_0(d)\, M(f, K)$.
+\end{proposition}
+
+\begin{proof}
+Let $\gamma \in \mathrm{PGL}_2(K)$ attain $1 + h_{\mathrm{coeff}}(\gamma f \gamma^{-1}) = M(f, K) =: M$, and set $w := \gamma(\infty) \in \mathbb{P}^1(K)$. Since $w$ is fixed by $\gamma f \gamma^{-1}$, Proposition~\ref{prop:height-comp} gives $h(w) \le C(d) M$. Put $\sigma := \mathrm{id}$ if $w = \infty$ and $\sigma(z) := (z - w)^{-1}$ otherwise; then $\sigma \in \mathrm{PGL}_2(K)$ has matrix height $O_d(M)$, so $g := (\sigma\gamma) f (\sigma\gamma)^{-1}$ is a polynomial over $K$ with $h_{\mathrm{coeff}}(g) \le O_d(M)$ by binomial expansion from the minimizing lift. Since $\sigma\gamma \in \mathrm{PGL}_2(K)$ fixes $\infty$, we may write $(\sigma\gamma)(z) = a z + b$ with $a \in K^\times$ and $b \in K$. Comparing leading and subleading coefficients of $g(z) = a f((z - b)/a) + b$ (with constant denominator normalized to $1$) yields $g_d = a^{1 - d}$ and $g_{d-1} = -d b g_d$. Both $g_d$ and $g_{d-1}$ have height $O_d(M)$, whence $h(a) = (d - 1)^{-1} h(g_d) \le O_d(M)$ and $h(b) \le O_d(M)$. Conjugating $g$ back by $(\sigma\gamma)^{-1}$ gives $h_{\mathrm{coeff}}(f) \le C_0(d)\, M(f, K)$.
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+{\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt plus 0.5pt}
+\small
+
+\bibitem{Bak06}
+M.~Baker,
+\emph{A lower bound for average values of dynamical Green's functions},
+Math.\ Res.\ Lett.\ \textbf{13} (2006), no.~2, 245--257.
+\url{https://doi.org/10.4310/MRL.2006.v13.n2.a6}
+
+\bibitem{Ben07}
+R.~L.~Benedetto,
+\emph{Preperiodic points of polynomials over global fields},
+J.\ Reine Angew.\ Math.\ \textbf{608} (2007), 123--153.
+\url{https://doi.org/10.1515/CRELLE.2007.055}
+
+\bibitem{BIJMST19}
+R.~Benedetto, P.~Ingram, R.~Jones, M.~Manes, J.~H.~Silverman, and T.~J.~Tucker,
+\emph{Current trends and open problems in arithmetic dynamics},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{56} (2019), no.~4, 611--685.
+\url{https://doi.org/10.1090/bull/1665}
+
+\bibitem{CS93}
+G.~S.~Call and J.~H.~Silverman,
+\emph{Canonical heights on varieties with morphisms},
+Compositio Math.\ \textbf{89} (1993), no.~2, 163--205.
+\url{https://www.numdam.org/item/CM_1993__89_2_163_0/}
+
+\bibitem{FR06}
+C.~Favre and J.~Rivera-Letelier,
+\emph{\'Equidistribution quantitative des points de petite hauteur sur la droite projective},
+Math.\ Ann.\ \textbf{335} (2006), no.~2, 311--361.
+\url{https://doi.org/10.1007/s00208-006-0751-x}
+
+\bibitem{GNT13}
+C.~Gratton, K.~Nguyen, and T.~J.~Tucker,
+\emph{$ABC$ implies primitive prime divisors in arithmetic dynamics},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{45} (2013), no.~6, 1194--1208.
+\url{https://doi.org/10.1112/blms/bdt049}
+
+\bibitem{HS88}
+M.~Hindry and J.~H.~Silverman,
+\emph{The canonical height and integral points on elliptic curves},
+Invent.\ Math.\ \textbf{93} (1988), no.~2, 419--450.
+\url{https://doi.org/10.1007/BF01394340}
+
+\bibitem{HS00}
+M.~Hindry and J.~H.~Silverman,
+\emph{Diophantine Geometry: An Introduction},
+Graduate Texts in Mathematics \textbf{201}, Springer-Verlag, New York, 2000.
+\url{https://doi.org/10.1007/978-1-4612-1210-2}
+
+\bibitem{Hut26}
+B.~Hutz,
+\emph{Dynabase: A Database of Extreme Examples in Arithmetic Dynamics},
+preprint, November 2026.
+\url{https://arxiv.org/abs/2611.26727}
+
+\bibitem{IS09}
+P.~Ingram and J.~H.~Silverman,
+\emph{Primitive divisors in arithmetic dynamics},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{146} (2009), no.~2, 289--302.
+\url{https://doi.org/10.1017/S0305004108001795}
+
+\bibitem{JX26}
+Z.~Ji and J.~Xie,
+\emph{Genus and gonality of small curves, dynamical uniform boundedness, and bifurcation},
+preprint, July 2026 (v3 November 2026).
+\url{https://arxiv.org/abs/2607.12561}
+
+\bibitem{KLS15}
+H.~Krieger, A.~Levin, Z.~Scherr, T.~J.~Tucker, Y.~Yasufuku, and M.~E.~Zieve,
+\emph{Uniform boundedness of $S$-units in arithmetic dynamics},
+Pacific J.\ Math.\ \textbf{274} (2015), no.~1, 97--106.
+\url{https://doi.org/10.2140/pjm.2015.274.97}
+
+\bibitem{Loo20}
+N.~R.~Looper,
+\emph{The $ABC$-conjecture implies uniform bounds on dynamical Zsigmondy sets},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{373} (2020), no.~7, 4627--4647.
+\url{https://doi.org/10.1090/tran/8082}
+
+\bibitem{Loo21}
+N.~R.~Looper,
+\emph{Dynamical uniform boundedness and the $abc$-conjecture},
+Invent.\ Math.\ \textbf{225} (2021), no.~1, 1--44.
+\url{https://doi.org/10.1007/s00222-020-01029-7}
+
+\bibitem{Loo25}
+N.~R.~Looper,
+\emph{The Uniform Boundedness and Dynamical Lang Conjectures for polynomials},
+preprint, revised December 2025.
+\url{https://arxiv.org/abs/2105.05240}
+
+\bibitem{Mer96}
+L.~Merel,
+\emph{Bornes pour la torsion des courbes elliptiques sur les corps de nombres},
+Invent.\ Math.\ \textbf{124} (1996), no.~1--3, 437--449.
+\url{https://doi.org/10.1007/s002220050059}
+
+\bibitem{MS94}
+P.~Morton and J.~H.~Silverman,
+\emph{Rational periodic points of rational functions},
+Internat.\ Math.\ Res.\ Notices \textbf{1994}, no.~2, 97--110.
+\url{https://doi.org/10.1155/S1073792894000127}
+
+\bibitem{OAI26}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 11, 2026, commit \texttt{0a7d702}.
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+
+\bibitem{Poo98}
+B.~Poonen,
+\emph{The classification of rational preperiodic points of quadratic polynomials over $\mathbb{Q}$: a refined conjecture},
+Math.\ Z.\ \textbf{228} (1998), no.~1, 11--29.
+\url{https://doi.org/10.1007/PL00004405}
+
+\bibitem{RZ26}
+I.~Rajagopal and R.~Zhang,
+\emph{Uniform bounds on periodic points of polynomials with good reduction},
+Monatsh.\ Math.\ \textbf{211} (2026), no.~1, 159--172.
+\url{https://doi.org/10.1007/s00605-026-02196-0}
+
+\bibitem{Rum15}
+R.~Rumely,
+\emph{The minimal resultant locus},
+Acta Arith.\ \textbf{169} (2015), no.~3, 251--290.
+\url{https://doi.org/10.4064/aa169-3-3}
+
+\bibitem{Sil98}
+J.~H.~Silverman,
+\emph{The space of rational maps on $\mathbb{P}^1$},
+Duke Math.\ J.\ \textbf{94} (1998), no.~1, 41--77.
+\url{https://doi.org/10.1215/S0012-7094-98-09404-2}
+
+\bibitem{Sil07}
+J.~H.~Silverman,
+\emph{The Arithmetic of Dynamical Systems},
+Graduate Texts in Mathematics \textbf{241}, Springer, New York, 2007.
+\url{https://doi.org/10.1007/978-0-387-69904-2}
+
+\bibitem{Ter26}
+\emph{Uniform small points for rational maps under truncated Vojta},
+working preprint (no author named), December~8, 2026, GitHub repository \texttt{Teruhashisama/morton-silverman-p1}, commit \texttt{0ca592a}.
+\url{https://github.com/Teruhashisama/morton-silverman-p1}
+
+\bibitem{Voj98}
+P.~Vojta,
+\emph{A more general $abc$ conjecture},
+Internat.\ Math.\ Res.\ Notices \textbf{1998}, no.~21, 1103--1116.
+\url{https://doi.org/10.1155/S1073792898000658}
+
+\bibitem{PW26}
+P.~Wu and Q.~Peng,
+\emph{Effective Morton--Silverman Bounds from Vojta's Conjecture and a Direct Quantitative Proof of Local Dynamical Separation},
+preprint, version~1.1.0, December~13, 2026:
+\url{https://doi.org/10.5281/zenodo.25144799}
+and earlier version~1.0.0 posted the same day:
+\url{https://doi.org/10.5281/zenodo.25143597}
+
+\bibitem{Yap25}
+J.~W.~Yap,
+\emph{On the number of small points for rational maps},
+preprint, October 2025.
+\url{https://arxiv.org/abs/2510.12039}
+
+\bibitem{Yap26}
+J.~W.~Yap,
+\emph{$S$-integral points in orbits on $\mathbb{P}^1$},
+preprint, revised January 2026.
+\url{https://arxiv.org/abs/2312.05094}
+
+\bibitem{Zha26}
+R.~Zhang,
+\emph{Dynamical uniform boundedness for unicritical polynomials},
+preprint, September 2026 (v2 October 2026).
+\url{https://arxiv.org/abs/2609.13431}
+
+\end{thebibliography}
+}
+
+\end{document}
