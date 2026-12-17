@@ -38,6 +38,7 @@
 \theoremstyle{breakstyle}
 \newtheorem{question}[theorem]{Open Question}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
 
 \title[Linear Dynamical $S$-Units and Minimal-Resultant Dynamical Lang]{The Uniform Dynamical $S$-Unit Conjecture Holds with Linear Bounds; Dynamical Lang Captures Minimal Resultants}
 \author{Dave Goel}
@@ -50,13 +51,20 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.25\baselineskip}
 
 \begin{abstract}
-Using the effective truncated Vojta inequality of OpenAI (December 2026), we prove linear-in-rank orbit arithmetic bounds and minimal-resultant Dynamical Lang bounds for all degree-$d$ rational maps $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$ over $[K : \mathbb{Q}] \le D$. For any degree-$t$ $R \in K(z)$ with a nonexceptional zero or pole, $x \in \mathbb{P}^1(K)$, and coset $\alpha\Gamma$ of a rank-$r$ subgroup $\Gamma \subset \overline{\mathbb{Q}}^\times$, at most $C_{\mathrm{eff}}(d, t, D)(1 + r)$ distinct orbit points satisfy $R(y) \in \alpha\Gamma$, resolving Krieger et al.'s uniform dynamical $S$-unit conjecture linearly in $|S|$ at fixed $D$ (optimal in $r$ for general $\Gamma$). Using solely $1$-dimensional Vojta gives linear-in-$|S|$ relative $S$-integrality up to an initial log term; our height bounds remove this term for minimal models and give uniform primitive prime divisors for minimal models and bounded-height nonexceptional (including periodic) targets. Global interpolation and Baker's digit determinant further capture minimal resultants across twists, a $D$-independent small-points threshold, minimal-discriminant Lang--Silverman bounds via Latt\`es maps, and rational skew-product uniformity.
+Using the effective truncated Vojta inequality of OpenAI (December 2026), we prove linear-in-rank orbit arithmetic bounds and minimal-resultant Dynamical Lang bounds for all degree-$d$ rational maps $f : \mathbb{P}^1_K \to \mathbb{P}^1_K$ over $[K : \mathbb{Q}] \le D$. For any degree-$t$ $R \in K(z)$ with a nonexceptional zero or pole, $x \in \mathbb{P}^1(K)$, and coset $\alpha\Gamma$ of a rank-$r$ subgroup $\Gamma \subset \overline{\mathbb{Q}}^\times$, at most $C_{\mathrm{eff}}(d, t, D)(1 + r)$ distinct orbit points satisfy $R(y) \in \alpha\Gamma$, resolving Krieger et al.'s uniform dynamical $S$-unit conjecture linearly in $|S|$ at fixed $D$ (optimal in $r$ for general $\Gamma$). Using solely $1$-dimensional Vojta gives linear-in-$|S|$ relative $S$-integrality up to an initial log term; our height bounds remove this term for minimal models and give uniform primitive prime divisors for minimal models and bounded-height nonexceptional (including periodic) targets. Global interpolation and Baker's digit determinant further capture minimal resultants across twists, a $D$-independent small-points threshold, minimal-discriminant Lang--Silverman bounds via Latt\`es maps, and rational skew-product uniformity. The combinatorial and algebraic core of these proofs is verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{Public chronology (all times UTC):
+\chronitem 2026-12-13, 11:33:12 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_uniform-dynamical-s-units-minimal-resultant-lang}).
+\chronitem 2026-12-13, 11:38:45 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25152442}{doi:10.5281/zenodo.25152442} (latest version at \href{https://doi.org/10.5281/zenodo.25152441}{doi:10.5281/zenodo.25152441}).
+\chronitem 2026-12-13, 11:41:50 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01670v1}{hexagon:2612.01670v1} (published live at 12:16:51 UTC the same day).
+\chronitem 2026-12-17 --- v2 (GitHub tag \texttt{v2}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_uniform-dynamical-s-units-minimal-resultant-lang/tree/v2/lean}).
+}
+\footnotetext[2]{The combinatorial and algebraic core of this paper's proofs is formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_uniform-dynamical-s-units-minimal-resultant-lang/tree/v2/lean}). Details: 38 statements have Lean counterparts. Seventeen are proved outright, several in the form of their algebraic or combinatorial core: Lemma~\ref{lem:mobius}; the preimage-counting core of both parts of Lemma~\ref{lem:depth5}; the degree-cancellation step of Proposition~\ref{prop:skew-rigid}; the Pl\"ucker identities of Lemma~\ref{lem:prox}; the algebraic identities behind Corollary~\ref{cor:lattes}; the selection and telescoping steps of Propositions~\ref{prop:interp} and~\ref{prop:det}; the sign-cancellation, row-sparsification, and triangular-rank steps of Propositions~\ref{prop:early} and~\ref{prop:late}; the grid step of Theorem~\ref{thm:ms}; the projective summation step of Theorem~\ref{thm:higher}(3); the $S$-unit reindexing of Theorem~\ref{thm:cosets}; the removal of the logarithmic term in Theorem~\ref{thm:s-int}(1); and the examples of Remarks~\ref{rem:skew-sharp} and~\ref{rem:coset-sharp}. Thirteen further statements, covering Theorems~\ref{thm:cosets}--\ref{thm:higher} and Propositions~\ref{prop:early}--\ref{prop:late}, are deduced in Lean from explicitly stated hypotheses: the truncated Vojta inequality of \cite{OAI26} (only its one-dimensional case for Theorem~\ref{thm:s-int}), the height-comparison, interpolation, collision, discriminant, and proximity estimates proved by hand in this paper, a Northcott count, elliptic-twist bounds, and a tower-step hypothesis for the skew-product inductions of Section~\ref{sec:higher-dim}. The remaining eight are toy, non-arithmetic checks that each of the eight hypothesis structures of the Lean interface can be satisfied. Establishing these hypotheses, and the computability of the constants, remain outside the formalization.}
 
 \section{Introduction and main results}\label{sec:intro}
 
@@ -968,7 +976,7 @@ Let $\gamma \in \mathrm{PGL}_2(K)$ attain $1 + h_{\mathrm{coeff}}(\gamma f \gamm
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 {\raggedright
 \begin{thebibliography}{99}
