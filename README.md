@@ -1,24 +1,26 @@
 # The Uniform Dynamical S-Unit Conjecture Holds with Linear Bounds; Dynamical Lang Captures Minimal Resultants
 
-**Author:** Dave Goel (ORCID: 0009-0008-7568-1943)  
-**Version:** v2 (December 17, 2026; first version December 13, 2026)  
-**Zenodo DOI (latest version):** [10.5281/zenodo.25152441](https://doi.org/10.5281/zenodo.25152441)  
-**Hexagon Math:** [hexagonmath.org/2612.01670](https://hexagonmath.org/2612.01670)
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v3  
+**Permanent record:** https://mathpreprints.org/ENSKA.CREZH  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25570603  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25152441  
+**Hexagon:** https://hexagonmath.org/2612.01670  
 
-## Abstract
+## Summary
 
-Using the effective truncated Vojta inequality of OpenAI (December 2026), we prove linear-in-rank orbit arithmetic bounds and minimal-resultant Dynamical Lang bounds for all degree-d rational maps f : P^1_K -> P^1_K over [K : Q] <= D. For any degree-t R in K(z) with a nonexceptional zero or pole, x in P^1(K), and coset alpha*Gamma of a rank-r subgroup Gamma subset Qbar^*, at most C_eff(d, t, D)(1 + r) distinct orbit points satisfy R(y) in alpha*Gamma, resolving Krieger et al.'s uniform dynamical S-unit conjecture linearly in |S| at fixed D (optimal in r for general Gamma). Using solely 1-dimensional Vojta gives linear-in-|S| relative S-integrality up to an initial log term; our height bounds remove this term for minimal models and give uniform primitive prime divisors for minimal models and bounded-height nonexceptional (including periodic) targets. Global interpolation and Baker's digit determinant further capture minimal resultants across twists, a D-independent small-points threshold, minimal-discriminant Lang–Silverman bounds via Lattes maps, and rational skew-product uniformity. The combinatorial and algebraic core of these proofs is verified in Lean.
+Using the effective truncated Vojta inequality of OpenAI (December 2026), we prove linear-in-rank orbit arithmetic bounds and minimal-resultant Dynamical Lang bounds for all degree-d rational maps f : P^1_K -> P^1_K over [K : Q] <= D. For any degree-t R in K(z) with a nonexceptional zero or pole, x in P^1(K), and coset alpha Gamma of a rank-r subgroup Gamma subset Qbar*, at most C_eff(d, t, D)(1 + r) distinct orbit points satisfy R(y) in alpha Gamma, resolving Krieger et al.'s uniform dynamical S-unit conjecture linearly in |S| at fixed D (optimal in r for general Gamma). Using solely 1-dimensional Vojta gives linear-in-|S| relative S-integrality up to an initial log term; our height bounds remove this term for minimal models and give uniform primitive prime divisors for minimal models and bounded-height nonexceptional (including periodic) targets. Global interpolation and Baker's digit determinant further capture minimal resultants across twists, a D-independent small-points threshold, minimal-discriminant Lang-Silverman bounds via Lattes maps, and rational skew-product uniformity.
 
-## Lean 4 formalization
+## Repository Contents
 
-The folder [`lean/`](lean/) contains a Lean 4 formalization of the combinatorial and algebraic core of the paper's proofs (zero custom axioms; checked with `lake comparator` using `nanoda 0.4.32`; the comparator challenge is in [`comparator/`](comparator/)). 38 statements of the paper have Lean counterparts: 17 are proved outright (several in the form of their algebraic or combinatorial core), 13 — covering Theorems 1.1–1.5 and Propositions 7.2–7.3 — are deduced in Lean from explicitly stated hypotheses, and 8 are consistency checks that those hypotheses can be satisfied. See [`lean/README.md`](lean/README.md) and [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) for the exact scope and how to verify.
+- `paper/uniform_dynamical_s_units_minimal_resultant_lang_v3.pdf` — Frozen `v3` manuscript PDF (28 pages).
+- `paper/uniform_dynamical_s_units_minimal_resultant_lang_v3.tex` — Public LaTeX source for `v3`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v2`](https://github.com/david44hello/paper_uniform-dynamical-s-units-minimal-resultant-lang/tree/v2/lean), Apache License 2.0).
+- Earlier releases: tags [`v1.03`](https://github.com/david44hello/paper_uniform-dynamical-s-units-minimal-resultant-lang/tree/v1.03), [`v2`](https://github.com/david44hello/paper_uniform-dynamical-s-units-minimal-resultant-lang/tree/v2).
 
-## Contents
+## Lean 4 Verification
 
-- `paper_113-A_A_v2_72e20cbf.pdf` — Standalone preprint, version v2 (28 pages, 2 figures).
-- `paper_113-A_A_v2_72e20cbf.tex` — Single-file LaTeX source compiling to the PDF above with `pdflatex`.
-- `lean/`, `comparator/` — Lean 4 formalization and comparator challenge (Apache License 2.0).
-- Earlier version: tag [`v1.03`](https://github.com/david44hello/paper_uniform-dynamical-s-units-minimal-resultant-lang/tree/v1.03).
+Lean 4 source: https://github.com/david44hello/paper_uniform-dynamical-s-units-minimal-resultant-lang/tree/v2/lean (checked with `lake comparator` using `nanoda` 0.4.32). 21 of 38 checked statements are proved unconditionally (13 standalone algebraic and combinatorial steps comprising Lemma 6.5, degree cancellation in Proposition 6.3, Plücker identities of Lemma A.2, Lattès identities behind Corollary 5.3, selection and telescoping steps of Propositions 3.3 and 4.2, sign-cancellation, row-sparsification, and triangular-rank steps of Propositions 7.2 and 7.3, the grid step of Theorem 1.3, the projective summation step of Theorem 1.5 part 3, and sharpness witnesses of Remarks 6.7 and 7.1, together with 8 toy non-arithmetic consistency witnesses inhabiting the interface structures), and 17 (both parts of Lemma A.3, the S-unit reindexing of Theorem 1.1, the normalized-model elimination of Theorem 1.2 part 1, and the 13 conditional deductions covering Theorems 1.1–1.5 and Propositions 7.2–7.3) are proved from the Riemann–Hurwitz singleton-fiber bound, the truncated Vojta inequality of OpenAI, December 2026 with only its one-dimensional case used for Theorem 1.2, and unformalized height, interpolation, collision, discriminant, proximity, Northcott, elliptic-twist, and skew-tower hypotheses established in Sections 2–7 and Appendix A of this paper, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Full Theorems 1.1–1.5, Propositions 3.1, 3.3, 4.2, 7.2, and 7.3, Lemmas 3.2, A.1, A.2, and A.3, the geometric instantiations of the interface structures, and effectivity of the constants are not formalized as stated.
 
 ## License
 
